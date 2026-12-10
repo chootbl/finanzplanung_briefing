@@ -58,6 +58,7 @@ color:var(--creme);font-weight:400}.list a:hover{background:var(--line)}
 .card li::before{content:'✦';color:var(--moos);display:inline-block;width:1.3em;text-indent:0}
 .card ul.two{columns:2 9.5rem;column-gap:1rem}.card ul.two li{break-inside:avoid;margin:0 0 .45rem}
 b{color:var(--creme);font-weight:400}
+.top{margin:-1rem 0 1.6rem}.otbl{display:inline-block;line-height:0}.otbl img{height:auto}.flogo{margin-top:1.2rem}
 .brand{display:flex;align-items:center;gap:.9rem}.brand img{width:3.1rem;height:3.1rem;flex:none}h2.sec{margin:2.4rem 0 .2rem}
 footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);
 font:.8rem/1.5 'Outfit',system-ui,sans-serif;clear:both}footer b{color:var(--salbei);font-weight:600}
@@ -66,7 +67,7 @@ font:.8rem/1.5 'Outfit',system-ui,sans-serif;clear:both}footer b{color:var(--sal
 FOOTER = ("<footer>Privates Projekt im Prototyp-Stadium. Die Inhalte werden mit KI-Unterstützung aus "
           "öffentlichen Quellen zusammengefasst. Es wird keine Garantie für Richtigkeit und Vollständigkeit "
           "übernommen. Das Briefing ist keine Anlage-, Steuer- oder Rechtsberatung und ersetzt keine fachliche "
-          "Prüfung. <b>by Chris ✦</b></footer>")
+          "Prüfung. <b>by Chris ✦</b><div class='flogo'>{LOGO}</div></footer>")
 
 ZWECK = """<div class='card'><p class='k'>Zweck</p><h2>Worum es geht</h2>
 <p>Das Tagesbriefing ist ein privates Projekt im Prototyp-Stadium. Es fasst jeden Morgen Nachrichten zusammen,
@@ -107,7 +108,13 @@ def _page(title: str, body: str, root: str = "") -> str:
             f'<link rel="icon" type="image/png" sizes="32x32" href="{root}icon/favicon-32.png">'
             f'<link rel="apple-touch-icon" href="{root}icon/apple-touch-icon.png">'
             f'<title>{html.escape(title)}</title><style>{css}</style></head>'
-            f'<body><div class="strip"><i></i><i></i><i></i><i></i></div>{body}{FOOTER}</body></html>')
+            f'<body><div class="strip"><i></i><i></i><i></i><i></i></div>'
+            f'<header class="top">{_logo(root, 170)}</header>{body}{FOOTER.replace("{LOGO}", _logo(root, 150))}</body></html>')
+
+
+def _logo(root: str, width: int) -> str:
+    return (f'<a class="otbl" href="https://outoftheboxlab.ch" title="outoftheboxlab.ch">'
+            f'<img src="{root}icon/otbl_logo_horizontal_dark.svg" alt="outoftheboxlab" width="{width}"></a>')
 
 
 def copy_fonts(site: Path) -> None:
