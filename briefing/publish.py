@@ -57,7 +57,8 @@ color:var(--creme);font-weight:400}.list a:hover{background:var(--line)}
 .card ul{list-style:none;padding:0;margin:.4rem 0}.card li{margin:.3rem 0;padding-left:1.3em;text-indent:-1.3em}
 .card li::before{content:'✦';color:var(--moos);display:inline-block;width:1.3em;text-indent:0}
 .card ul.two{columns:2 9.5rem;column-gap:1rem}.card ul.two li{break-inside:avoid;margin:0 0 .45rem}
-b{color:var(--creme);font-weight:400}h2.sec{margin:2.4rem 0 .2rem}
+b{color:var(--creme);font-weight:400}
+.brand{display:flex;align-items:center;gap:.9rem}.brand img{width:3.1rem;height:3.1rem;flex:none}h2.sec{margin:2.4rem 0 .2rem}
 footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);
 font:.8rem/1.5 'Outfit',system-ui,sans-serif;clear:both}footer b{color:var(--salbei);font-weight:600}
 @media(max-width:560px){h1{font-size:1.7rem}.grid{grid-template-columns:1fr}}"""
@@ -193,7 +194,7 @@ def write_index(site: Path, pc: dict, base_url: str) -> None:
         rows.append(f"<li><a href='briefings/{js.stem}.html'><span class='d'>{datum(js.stem)}</span>"
                     f"{html.escape(data['headline'])}</a></li>")
     body = ("<p class='eyebrow'>Vorsorge · Steuern · Nachfolge · Vermögen</p>"
-            "<h1>Tagesbriefing</h1>"
+            "<h1 class='brand'><img src='icon/icon.svg' alt=''>Tagesbriefing</h1>"
             "<p class='lead'>Themen, die für eine holistische und kundenzentrierte Finanzplanung relevant sind.</p>"
             "<p class='meta'>Für Berater und Finanzplaner von Privatkunden oder KMU-Inhabern</p>"
             + ZWECK
