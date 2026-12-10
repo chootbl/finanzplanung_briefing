@@ -187,7 +187,7 @@ def write_feed(site: Path, base_url: str, pc: dict) -> None:
         f"<channel><title>{escape(pc['title'])}</title><link>{base_url}/</link>"
         f"<description>{escape(pc['description'])}</description><language>{pc['language']}</language>"
         f"<itunes:author>{escape(pc['author'])}</itunes:author><itunes:explicit>false</itunes:explicit>"
-        f"<itunes:image href='{base_url}/cover.png?v=3'/><image><url>{base_url}/cover.png?v=3</url><title>{escape(pc['title'])}</title><link>{base_url}/</link></image>"
+        f"<itunes:image href='{base_url}/cover.png?v=4'/><image><url>{base_url}/cover.png?v=4</url><title>{escape(pc['title'])}</title><link>{base_url}/</link></image>"
         "<itunes:category text='Business'/><itunes:block>Yes</itunes:block>"
         + "".join(items) + "</channel></rss>")
     (site / "feed.xml").write_text(feed, encoding="utf-8")
