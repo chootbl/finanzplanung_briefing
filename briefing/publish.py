@@ -102,14 +102,20 @@ def _page(title: str, body: str, root: str = "") -> str:
     return (f'<!DOCTYPE html><html lang="de-CH"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<meta name="theme-color" content="#1C1D1F">'
+            f'<link rel="icon" type="image/svg+xml" href="{root}icon/icon.svg">'
+            f'<link rel="icon" type="image/png" sizes="32x32" href="{root}icon/favicon-32.png">'
+            f'<link rel="apple-touch-icon" href="{root}icon/apple-touch-icon.png">'
             f'<title>{html.escape(title)}</title><style>{css}</style></head>'
             f'<body><div class="strip"><i></i><i></i><i></i><i></i></div>{body}{FOOTER}</body></html>')
 
 
 def copy_fonts(site: Path) -> None:
-    (site / "fonts").mkdir(parents=True, exist_ok=True)
-    for f in FONTS.glob("*.ttf"):
-        (site / "fonts" / f.name).write_bytes(f.read_bytes())
+    """Kopiert Schriften und Icons aus assets/ in die Website."""
+    for src, dst in ((FONTS, "fonts"), (FONTS.parent / "icon", "icon")):
+        (site / dst).mkdir(parents=True, exist_ok=True)
+        for f in src.iterdir():
+            if f.is_file():
+                (site / dst / f.name).write_bytes(f.read_bytes())
 
 
 def write_briefing(site: Path, date: str, data: dict, labels: dict, audio_rel: str | None) -> str:
