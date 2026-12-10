@@ -1,0 +1,110 @@
+# Konfiguration für das tägliche Briefing zur holistischen, kundenzentrierten Finanzplanung.
+# Zielgruppen: Privatkunden und KMU-Inhaber in der Schweiz.
+# Kernthemen (Vorsorge, Steuern, Vermögen, Nachlass, Nachfolge, Betrieb)
+# plus Themen, die indirekt auf die Finanzplanung wirken (Lebensereignisse, Gesundheit,
+# Wohnen, Arbeit, Konjunktur, Politik).
+
+podcast:
+  title: "Finanzplanung Schweiz – Tagesbriefing"
+  author: "Chris"
+  description: "Tägliches Briefing zur holistischen, kundenzentrierten Finanzplanung für Privatkunden und KMU-Inhaber in der Schweiz."
+  language: "de-ch"
+  keep_episodes: 14          # ältere MP3s werden gelöscht
+
+collect:
+  max_age_hours: 36           # nur Artikel der letzten 36 Stunden
+  max_items_for_llm: 60       # so viele Treffer gehen höchstens ans LLM
+
+llm:
+  model: "claude-sonnet-5-5"
+  effort: "low"               # low reicht fürs Zusammenfassen und spart Kosten
+
+tts:
+  provider: "edge"            # "edge" (gratis, ohne Schlüssel) oder "openai"
+  edge_voice: "de-DE-ConradNeural"  # männlich, Hochdeutsch. Alternativen: de-DE-KillianNeural, de-CH-JanNeural, de-CH-LeniNeural
+  openai_voice: "alloy"
+
+# Themen mit Stichworten. Die Stichworte filtern die direkten Feeds,
+# die Google-News-Suchen (news_query) laufen pro Thema.
+# "direkt" = klassische Finanzplanung, "indirekt" = wirkt auf die Finanzplanung der Kunden.
+topics:
+  # --- direkt ---
+  vorsorge:
+    label: "Vorsorge (AHV, BVG, Säule 3a)"
+    news_query: '(BVG OR Pensionskasse OR "Säule 3a" OR AHV OR Umwandlungssatz OR Frühpensionierung OR Kapitalbezug)'
+    keywords: [BVG, Pensionskasse, "Säule 3a", "3. Säule", "2. Säule", AHV, Umwandlungssatz, Altersvorsorge, Vorsorge, Freizügigkeit, Rente, Pensionierung, Kapitalbezug, Ergänzungsleistung]
+  steuern:
+    label: "Steuern"
+    news_query: '(Steuerreform OR Steuerplanung OR ESTV OR Individualbesteuerung OR Eigenmietwert OR Vermögenssteuer OR Erbschaftssteuer OR Steuererklärung)'
+    keywords: [Steuer, ESTV, Eigenmietwert, Vermögenssteuer, Erbschaftssteuer, Gewinnsteuer, Dividende, Individualbesteuerung, Steuerabzug, Mehrwertsteuer]
+  vermoegen:
+    label: "Vermögen, Anlagen & Zinsen"
+    news_query: '(SNB OR Leitzins OR Sparzins OR Anlagestrategie OR Vermögensverwaltung OR Inflation) Schweiz'
+    keywords: [SNB, Leitzins, Zins, Vermögen, Anlage, Anleger, Inflation, Franken, Börse, Vermögensverwaltung, Sparkonto, ETF]
+  nachlass:
+    label: "Erbrecht, Güterrecht & Begünstigung"
+    news_query: '(Erbrecht OR Güterrecht OR Ehevertrag OR Erbvertrag OR Testament OR Erbschaft OR Pflichtteil OR Vorsorgeauftrag)'
+    keywords: [Erbrecht, Erbe, Erbschaft, Güterrecht, Ehevertrag, Erbvertrag, Testament, Pflichtteil, Begünstigung, Vorsorgeauftrag, Patientenverfügung]
+  nachfolge:
+    label: "Unternehmensnachfolge"
+    news_query: '(Unternehmensnachfolge OR Nachfolgeregelung OR Firmenübergabe OR "KMU Nachfolge" OR Firmenverkauf)'
+    keywords: [Nachfolge, Nachfolgeregelung, Firmenübergabe, Unternehmensverkauf, Management-Buy-out, MBO, Übergabe]
+  betrieb:
+    label: "KMU: Rechtsform, Liquidität & Finanzierung"
+    news_query: '(KMU OR Unternehmer OR Selbständige) (Finanzierung OR Liquidität OR Rechtsform OR Kredit OR Konkurs)'
+    keywords: [KMU, Unternehmer, Selbständig, Rechtsform, GmbH, Aktiengesellschaft, Einzelfirma, Liquidität, Finanzierung, Kredit, Konkurs, Beteiligung]
+  # --- indirekt ---
+  familie:
+    label: "Lebensereignisse & Familie"
+    news_query: '(Scheidung OR Heirat OR Konkubinat OR Kinderbetreuung OR Unterhalt OR "Pflege Angehörige" OR Familienzulagen) Schweiz'
+    keywords: [Scheidung, Heirat, Ehepaar, Konkubinat, Kinder, Kita, Kinderbetreuung, Unterhalt, Familie, Elternzeit, Pflege von Angehörigen, Betreuung]
+  gesundheit:
+    label: "Gesundheit, Pflege & Absicherung"
+    news_query: '(Krankenkassenprämien OR Pflegekosten OR Pflegeheim OR Invalidenversicherung OR Erwerbsunfähigkeit OR Lebensversicherung) Schweiz'
+    keywords: [Krankenkasse, Prämie, Franchise, Pflege, Pflegeheim, Invalid, IV, Erwerbsunfähigkeit, Unfall, Versicherung, Lebensversicherung, Langlebigkeit]
+  wohnen:
+    label: "Wohnen & Immobilien"
+    news_query: '(Hypothek OR Referenzzinssatz OR Wohneigentum OR Immobilienpreise OR Mieten OR Tragbarkeit) Schweiz'
+    keywords: [Hypothek, Referenzzins, Miete, Mieten, Wohneigentum, Eigenheim, Immobilie, Liegenschaft, Wohnungsmarkt, Tragbarkeit, Amortisation]
+  arbeit:
+    label: "Arbeit & Einkommen"
+    news_query: '(Lohnentwicklung OR Teilzeit OR Arbeitslosigkeit OR Fachkräftemangel OR Kaufkraft OR "Löhne 2027") Schweiz'
+    keywords: [Lohn, Löhne, Einkommen, Teilzeit, Arbeitslos, Arbeitsmarkt, Kaufkraft, Fachkräfte, Kündigung, Weiterbildung]
+  wirtschaft:
+    label: "Konjunktur, Märkte & Geopolitik"
+    news_query: '(Konjunktur OR Zölle OR Frankenstärke OR Rezession OR Teuerung) Schweiz Wirtschaft'
+    keywords: [Konjunktur, Zoll, Zölle, Rezession, Teuerung, Wachstum, BIP, Export, Geopolitik, Seco]
+  politik:
+    label: "Politik & Abstimmungen"
+    news_query: '(Volksabstimmung OR Bundesrat OR Parlament OR Ständerat OR Nationalrat) (AHV OR Steuer OR Vorsorge OR Krankenkasse OR Mieter OR Familien)'
+    keywords: [Abstimmung, Volksinitiative, Referendum, Bundesrat, Nationalrat, Ständerat, Parlament, Vernehmlassung, Gesetzesrevision]
+
+# Feeds. "filter: true" heisst: nur Artikel mit Themen-Stichworten übernehmen.
+# Fällt ein Feed aus, läuft das Briefing trotzdem weiter (Warnung im Log).
+# Mit "python -m briefing.run --check-feeds" prüfst du alle Feeds.
+feeds:
+  - name: "NZZ Wirtschaft"
+    url: "https://www.nzz.ch/wirtschaft.rss"
+    filter: true
+  - name: "SRF Wirtschaft"
+    url: "https://www.srf.ch/news/bnf/rss/1926"
+    filter: true
+  - name: "finews.ch"
+    url: "https://www.finews.ch/news?format=feed&type=rss"
+    filter: true
+  - name: "Tages-Anzeiger Wirtschaft"
+    url: "https://partner-feeds.publishing.tamedia.ch/rss/tagesanzeiger/wirtschaft"
+    filter: true
+  - name: "moneycab"
+    url: "https://www.moneycab.com/feed/"
+    filter: true
+  - name: "Bund: Medienmitteilungen"
+    url: "https://www.newsd.admin.ch/newsd/feeds/rss?lang=de&org-nr=1"
+    filter: true
+  - name: "SNB News"
+    url: "https://www.snb.ch/public/de/rss/news"
+    filter: false
+
+# Google-News-Suchen pro Thema (Schweiz, Deutsch). Deckt viele Medien ab,
+# auch solche ohne eigenen Feed. Auf false setzen, um nur direkte Feeds zu nutzen.
+google_news: true

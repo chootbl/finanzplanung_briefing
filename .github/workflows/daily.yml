@@ -1,0 +1,77 @@
+name: Tägliches Briefing
+
+on:
+  schedule:
+    # GitHub startet geplante Läufe zur vollen Stunde oft verspätet oder gar nicht,
+    # darum krumme Minuten und mehrere Versuche. Das Skript läuft nur einmal pro Tag
+    # und erst ab 06:00 Schweizer Zeit; spätere Versuche beenden sich sofort.
+    # (UTC: 04:17 = 06:17 Sommerzeit, 05:17 = 06:17 Winterzeit)
+    - cron: "17 4 * * *"
+    - cron: "17 5 * * *"
+    - cron: "47 5 * * *"
+    - cron: "23 6 * * *"
+    - cron: "23 7 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "run = Briefing erstellen, check = nur Feeds prüfen"
+        default: run
+        type: choice
+        options: [run, check]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: briefing
+  cancel-in-progress: false
+
+jobs:
+  briefing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bisherige Website holen (gh-pages)
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: gh-pages
+          path: site
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Feeds prüfen
+        if: github.event.inputs.mode == 'check'
+        run: python -m briefing.run --check-feeds
+
+      - name: Briefing erstellen
+        if: github.event.inputs.mode != 'check'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          TTS_PROVIDER: ${{ vars.TTS_PROVIDER }}
+          SITE_URL: https://finanzplanung.outoftheboxlab.ch
+          SCHEDULED: ${{ github.event_name == 'schedule' && '1' || '0' }}
+        run: |
+          rm -rf site/.git
+          mkdir -p site && cp assets/cover.png site/cover.png
+          python -m briefing.run --site site
+
+      - name: Website veröffentlichen (gh-pages, ohne Verlauf)
+        if: github.event.inputs.mode != 'check'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site
+          publish_branch: gh-pages
+          force_orphan: true
+          cname: finanzplanung.outoftheboxlab.ch
+          commit_message: "Briefing"

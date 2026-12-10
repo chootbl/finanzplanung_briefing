@@ -1,0 +1,209 @@
+"""Schreibt die statische Website: Briefing-Seiten, Podcast-Feed und Index."""
+from __future__ import annotations
+
+import html
+import json
+from datetime import datetime
+from email.utils import format_datetime
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+GRUPPEN = {"beide": "Privatkunden und KMU-Inhaber"}
+MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August",
+          "September", "Oktober", "November", "Dezember"]
+
+
+def datum(iso: str) -> str:
+    y, m, d = (int(x) for x in iso.split("-"))
+    return f"{d}. {MONATE[m - 1]} {y}"
+
+FONTS = Path(__file__).resolve().parent.parent / "assets" / "fonts"
+
+# Design: outoftheboxlab (dunkles Thema, Outfit + Bitter, Akzent Moos, ✦ als Funke)
+CSS = """@font-face{font-family:'Outfit';src:url({FONTDIR}Outfit-Regular.ttf);font-weight:400}
+@font-face{font-family:'Outfit';src:url({FONTDIR}Outfit-SemiBold.ttf);font-weight:600}
+@font-face{font-family:'Outfit';src:url({FONTDIR}Outfit-Bold.ttf);font-weight:700}
+@font-face{font-family:'Bitter';src:url({FONTDIR}Bitter-Regular.ttf);font-weight:400}
+:root{color-scheme:dark;--bg:#1C1D1F;--surface:#272829;--line:#3B3C3E;--line2:#4A4B4D;
+--salbei:#C2C4B5;--moos:#9FA582;--creme:#E1E5CD;--muted:#8A8C86}
+*{box-sizing:border-box}html{background:var(--bg)}
+body{margin:0 auto;max-width:760px;padding:0 1.25rem 3rem;background:var(--bg);color:var(--salbei);
+font:400 1.02rem/1.6 'Bitter',Georgia,serif}
+.strip{display:flex;gap:6px;height:10px;margin:0 0 2.2rem}.strip i{flex:1;border-radius:0 0 4px 4px}
+.strip i:nth-child(1){background:var(--moos)}.strip i:nth-child(2){background:var(--line2)}
+.strip i:nth-child(3){background:var(--salbei)}.strip i:nth-child(4){background:var(--creme)}
+.eyebrow,.meta{font-family:'Outfit',system-ui,sans-serif}
+.eyebrow{color:var(--moos);text-transform:uppercase;letter-spacing:.28em;font-size:.72rem;font-weight:600;margin:0 0 .6rem}
+h1,h2{font-family:'Outfit',system-ui,sans-serif;color:var(--creme);font-weight:700;line-height:1.2}
+h1{font-size:2.1rem;margin:0 0 .5rem}h2{font-size:1.2rem;margin:0 0 .35rem}
+.lead{color:var(--creme);font-size:1.1rem;margin:.2rem 0 .4rem}
+.meta{color:var(--muted);font-size:.85rem;margin:.2rem 0 .8rem}
+.card{background:var(--surface);border-radius:10px;padding:1.2rem 1.35rem;margin:1rem 0}
+.card p{margin:.45rem 0}
+.why{border-left:3px solid var(--moos);padding:.15rem 0 .15rem .8rem;color:var(--creme)}
+.why::before{content:'✦ ';color:var(--moos)}
+a{color:var(--moos);text-decoration:none;font-family:'Outfit',system-ui,sans-serif;font-weight:600}
+a:hover{color:var(--creme)}
+.back{font-size:.85rem}
+audio{width:100%;margin:1rem 0 .5rem;border-radius:999px}
+code{font:.85rem/1.4 ui-monospace,Menlo,monospace;background:var(--creme);color:var(--bg);
+padding:.35rem .55rem;border-radius:6px;word-break:break-all;display:inline-block}
+.list{list-style:none;padding:0;margin:0}.list li{margin:0}
+.list a{display:block;background:var(--surface);border-radius:10px;padding:.85rem 1.1rem;margin:.55rem 0;
+color:var(--creme);font-weight:400}.list a:hover{background:var(--line)}
+.list .d{display:block;color:var(--moos);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.grid .card{margin:0}
+.k{color:var(--moos);font:600 .72rem/1 'Outfit',system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 .6rem}
+.card ul{list-style:none;padding:0;margin:.4rem 0}.card li{margin:.3rem 0;padding-left:1.3em;text-indent:-1.3em}
+.card li::before{content:'✦';color:var(--moos);display:inline-block;width:1.3em;text-indent:0}
+.card ul.two{columns:2 9.5rem;column-gap:1rem}.card ul.two li{break-inside:avoid;margin:0 0 .45rem}
+b{color:var(--creme);font-weight:400}h2.sec{margin:2.4rem 0 .2rem}
+footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);
+font:.8rem/1.5 'Outfit',system-ui,sans-serif;clear:both}footer b{color:var(--salbei);font-weight:600}
+@media(max-width:560px){h1{font-size:1.7rem}.grid{grid-template-columns:1fr}}"""
+
+FOOTER = ("<footer>Privates Projekt im Prototyp-Stadium. Die Inhalte werden mit KI-Unterstützung aus "
+          "öffentlichen Quellen zusammengefasst. Es wird keine Garantie für Richtigkeit und Vollständigkeit "
+          "übernommen. Das Briefing ist keine Anlage-, Steuer- oder Rechtsberatung und ersetzt keine fachliche "
+          "Prüfung. <b>by Chris ✦</b></footer>")
+
+ZWECK = """<div class='card'><p class='k'>Zweck</p><h2>Worum es geht</h2>
+<p>Das Tagesbriefing ist ein privates Projekt im Prototyp-Stadium. Es fasst jeden Morgen Nachrichten zusammen,
+die für eine holistische und kundenzentrierte Finanzplanung relevant sein können. Dazu gehören die klassischen
+Finanzplanungsthemen, aber bewusst auch <b>indirekte Themen</b>: Ereignisse aus Familie, Gesundheit, Wohnen,
+Arbeit, Wirtschaft und Politik, die sich auf Vorsorge, Steuern oder Vermögen der Kunden auswirken.</p>
+<p>Ziel ist, dass Berater und Finanzplaner in wenigen Minuten einen <b>täglichen Überblick</b> erhalten und
+erkennen, welche Themen sie im nächsten Kundengespräch aufgreifen können. Um ca. 06:00 erscheint dazu eine
+<b>Pushnachricht</b> und ein <b>Podcast</b> von rund fünf Minuten. Jede Meldung wird kurz eingeordnet und
+verlinkt die Originalquelle.</p></div>"""
+
+THEMEN = """<h2 class='sec'>Themen</h2><div class='grid'>
+<div class='card'><p class='k'>Kernthemen</p><h2>Finanzplanung</h2><ul class='two'><li>Vorsorge</li><li>Steuern</li>
+<li>Vermögen &amp; Zinsen</li><li>Erb- &amp; Güterrecht</li><li>Nachfolge</li><li>KMU-Finanzen</li></ul></div>
+<div class='card'><p class='k'>Indirekte Themen</p><h2>Was darauf wirkt</h2><ul class='two'><li>Familie</li>
+<li>Gesundheit &amp; Pflege</li><li>Wohnen</li><li>Arbeit</li><li>Wirtschaft</li><li>Politik</li></ul></div></div>"""
+
+
+def _abo(feed: str) -> str:
+    return ("<h2 class='sec'>Abonnieren</h2><div class='grid'>"
+            "<div class='card'><p class='k'>Push</p><h2>Pushnachricht abonnieren</h2><ul>"
+            "<li>Gratis-App <b>ntfy</b> aus dem App Store oder Google Play installieren</li>"
+            "<li>In der App auf «+» tippen</li>"
+            "<li>Den Themennamen eingeben und «Subscribe» tippen</li></ul>"
+            "<p>Der Themenname wird nicht öffentlich angezeigt. Er kann bei Bedarf bei Chris angefordert werden.</p></div>"
+            "<div class='card'><p class='k'>Podcast</p><h2>Podcast abonnieren</h2><ul>"
+            "<li><b>iPhone:</b> Apple Podcasts › Mediathek › «…» › «Sendung per URL folgen»</li>"
+            "<li><b>Android:</b> z.B. Pocket Casts oder AntennaPod › Podcast per Adresse hinzufügen</li></ul>"
+            f"<code>{html.escape(feed)}</code></div></div>")
+
+
+def _page(title: str, body: str, root: str = "") -> str:
+    css = CSS.replace("{FONTDIR}", root + "fonts/")
+    return (f'<!DOCTYPE html><html lang="de-CH"><head><meta charset="utf-8">'
+            f'<meta name="viewport" content="width=device-width,initial-scale=1">'
+            f'<meta name="theme-color" content="#1C1D1F">'
+            f'<title>{html.escape(title)}</title><style>{css}</style></head>'
+            f'<body><div class="strip"><i></i><i></i><i></i><i></i></div>{body}{FOOTER}</body></html>')
+
+
+def copy_fonts(site: Path) -> None:
+    (site / "fonts").mkdir(parents=True, exist_ok=True)
+    for f in FONTS.glob("*.ttf"):
+        (site / "fonts" / f.name).write_bytes(f.read_bytes())
+
+
+def write_briefing(site: Path, date: str, data: dict, labels: dict, audio_rel: str | None) -> str:
+    e = html.escape
+    parts = [f"<p class='back'><a href='../index.html'>← Alle Briefings</a></p>",
+             f"<p class='eyebrow'>Tagesbriefing · {e(datum(date))}</p><h1>{e(data['headline'])}</h1>"]
+    if audio_rel:
+        parts.append(f"<audio controls src='../{e(audio_rel)}'></audio>")
+    for it in data["items"]:
+        grp = it.get("target_group")
+        parts.append(
+            "<section class='card'>"
+            f"<p class='eyebrow'>{e(labels.get(it['topic'], it['topic']))}</p>"
+            f"<h2>{e(it['title'])}</h2>"
+            f"<p class='meta'>{'Für ' + e(GRUPPEN.get(grp, grp)) + ' · ' if grp else ''}{e(it['source'])}</p>"
+            f"<p>{e(it['summary'])}</p><p class='why'>{e(it['why_it_matters'])}</p>"
+            f"<p><a href='{e(it['url'])}'>Zum Artikel ✦</a></p></section>")
+    rel = f"briefings/{date}.html"
+    (site / "briefings").mkdir(parents=True, exist_ok=True)
+    (site / rel).write_text(_page(data["headline"], "".join(parts), "../"), encoding="utf-8")
+    (site / "briefings" / f"{date}.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    return rel
+
+
+def prune(site: Path, keep: int) -> None:
+    eps = sorted((site / "episodes").glob("*.mp3"))
+    for old in eps[:-keep] if keep else []:
+        old.unlink()
+
+
+def episodes(site: Path) -> list[dict]:
+    out = []
+    for js in sorted((site / "briefings").glob("*.json"), reverse=True):
+        date = js.stem
+        mp3 = site / "episodes" / f"{date}.mp3"
+        if not mp3.exists():
+            continue
+        data = json.loads(js.read_text(encoding="utf-8"))
+        out.append({"date": date, "data": data, "mp3": mp3})
+    return out
+
+
+def write_feed(site: Path, base_url: str, pc: dict) -> None:
+    items = []
+    for ep in episodes(site):
+        d = datetime.fromisoformat(ep["date"] + "T06:00:00+01:00")
+        url = f"{base_url}/episodes/{ep['date']}.mp3"
+        desc = ep["data"]["push_text"] + "\n\n" + "\n".join(
+            f"• {i['title']} – {i['url']}" for i in ep["data"]["items"])
+        items.append(
+            f"<item><title>{escape(ep['date'] + ': ' + ep['data']['headline'])}</title>"
+            f"<description>{escape(desc)}</description>"
+            f"<link>{base_url}/briefings/{ep['date']}.html</link>"
+            f"<guid isPermaLink='false'>finanz-briefing-{ep['date']}</guid>"
+            f"<pubDate>{format_datetime(d)}</pubDate>"
+            f"<enclosure url='{escape(url)}' length='{ep['mp3'].stat().st_size}' type='audio/mpeg'/>"
+            f"<itunes:explicit>false</itunes:explicit></item>")
+    feed = (
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        '<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">'
+        f"<channel><title>{escape(pc['title'])}</title><link>{base_url}/</link>"
+        f"<description>{escape(pc['description'])}</description><language>{pc['language']}</language>"
+        f"<itunes:author>{escape(pc['author'])}</itunes:author><itunes:explicit>false</itunes:explicit>"
+        f"<itunes:image href='{base_url}/cover.png'/>"
+        "<itunes:category text='Business'/><itunes:block>Yes</itunes:block>"
+        + "".join(items) + "</channel></rss>")
+    (site / "feed.xml").write_text(feed, encoding="utf-8")
+
+
+def write_index(site: Path, pc: dict, base_url: str) -> None:
+    copy_fonts(site)
+    rows = []
+    for js in sorted((site / "briefings").glob("*.json"), reverse=True)[:60]:
+        data = json.loads(js.read_text(encoding="utf-8"))
+        rows.append(f"<li><a href='briefings/{js.stem}.html'><span class='d'>{datum(js.stem)}</span>"
+                    f"{html.escape(data['headline'])}</a></li>")
+    body = ("<p class='eyebrow'>Vorsorge · Steuern · Nachfolge · Vermögen</p>"
+            "<h1>Tagesbriefing</h1>"
+            "<p class='lead'>Themen, die für eine holistische und kundenzentrierte Finanzplanung relevant sind.</p>"
+            "<p class='meta'>Für Berater und Finanzplaner von Privatkunden oder KMU-Inhabern</p>"
+            + ZWECK
+            + "<h2 class='sec'>Alle Briefings</h2>"
+            + f"<ul class='list'>{''.join(rows)}</ul>"
+            + THEMEN + _abo(f"{base_url}/feed.xml"))
+    (site / "index.html").write_text(_page(pc["title"], body), encoding="utf-8")
+    (site / ".nojekyll").write_text("")
+
+
+def rebuild_all(site: Path, labels: dict, pc: dict, base_url: str) -> None:
+    """Rendert alle bestehenden Briefing-Seiten neu (z. B. nach einer Design-Änderung)."""
+    for js in sorted((site / "briefings").glob("*.json")):
+        data = json.loads(js.read_text(encoding="utf-8"))
+        audio = f"episodes/{js.stem}.mp3"
+        write_briefing(site, js.stem, data, labels, audio if (site / audio).exists() else None)
+    write_index(site, pc, base_url)
+    if base_url:
+        write_feed(site, base_url, pc)
