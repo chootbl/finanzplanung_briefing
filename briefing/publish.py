@@ -58,6 +58,7 @@ color:var(--creme);font-weight:400}.list a:hover{background:var(--line)}
 .card li::before{content:'✦';color:var(--moos);display:inline-block;width:1.3em;text-indent:0}
 .card ul.two{columns:2 9.5rem;column-gap:1rem}.card ul.two li{break-inside:avoid;margin:0 0 .45rem}
 b{color:var(--creme);font-weight:400}
+.more{margin:.9rem 0 0 .2rem}
 .top{margin:-1rem 0 1.6rem}.otbl{display:inline-block;line-height:0}.otbl img{height:auto}.flogo{margin-top:1.2rem}
 .brand{display:flex;align-items:center;gap:.9rem}.brand img{width:3.1rem;height:3.1rem;flex:none}h2.sec{margin:2.4rem 0 .2rem}
 footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);
@@ -193,22 +194,35 @@ def write_feed(site: Path, base_url: str, pc: dict) -> None:
     (site / "feed.xml").write_text(feed, encoding="utf-8")
 
 
+NEUESTE = 7  # so viele Briefings stehen auf der Startseite, der Rest im Archiv
+
+
+def _row(js: Path) -> str:
+    data = json.loads(js.read_text(encoding="utf-8"))
+    return (f"<li><a href='briefings/{js.stem}.html'><span class='d'>{datum(js.stem)}</span>"
+            f"{html.escape(data['headline'])}</a></li>")
+
+
 def write_index(site: Path, pc: dict, base_url: str) -> None:
     copy_fonts(site)
-    rows = []
-    for js in sorted((site / "briefings").glob("*.json"), reverse=True)[:60]:
-        data = json.loads(js.read_text(encoding="utf-8"))
-        rows.append(f"<li><a href='briefings/{js.stem}.html'><span class='d'>{datum(js.stem)}</span>"
-                    f"{html.escape(data['headline'])}</a></li>")
+    alle = sorted((site / "briefings").glob("*.json"), reverse=True)
+    neu, alt = alle[:NEUESTE], alle[NEUESTE:]
+    archiv_link = ("<p class='more'><a href='archiv.html'>Archiv: ältere Briefings ✦</a></p>" if alt else "")
     body = ("<p class='eyebrow'>Vorsorge · Steuern · Nachfolge · Vermögen</p>"
             "<h1 class='brand'><img src='icon/icon.svg' alt=''>Tagesbriefing</h1>"
             "<p class='lead'>Themen, die für eine holistische und kundenzentrierte Finanzplanung relevant sind.</p>"
             "<p class='meta'>Für Berater und Finanzplaner von Privatkunden oder KMU-Inhabern</p>"
             + ZWECK
-            + "<h2 class='sec'>Alle Briefings</h2>"
-            + f"<ul class='list'>{''.join(rows)}</ul>"
+            + "<h2 class='sec'>Aktuelle Briefings</h2>"
+            + f"<ul class='list'>{''.join(_row(js) for js in neu)}</ul>" + archiv_link
             + THEMEN + _abo(f"{base_url}/feed.xml"))
     (site / "index.html").write_text(_page(pc["title"], body), encoding="utf-8")
+
+    archiv = ("<p class='back'><a href='index.html'>← Zur Startseite</a></p>"
+              "<p class='eyebrow'>Tagesbriefing</p><h1>Archiv</h1>"
+              + (f"<ul class='list'>{''.join(_row(js) for js in alt)}</ul>" if alt
+                 else "<p>Noch keine älteren Briefings.</p>"))
+    (site / "archiv.html").write_text(_page("Archiv – " + pc["title"], archiv), encoding="utf-8")
     (site / ".nojekyll").write_text("")
 
 
