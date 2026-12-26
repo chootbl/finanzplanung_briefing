@@ -1,0 +1,70 @@
+{
+ "headline": "EZB erhöht Zinsen, SNB bleibt bei null: Was das für Ihre Kunden heisst",
+ "push_text": "Die EZB hebt den Einlagenzins auf 2,75 Prozent, die SNB bleibt bei null. Zudem: St. Galler Steuervorteile für Hauseigentümer, Gender-Pension-Gap und ein Insiderfall bei Skan.",
+ "items": [
+  {
+   "topic": "Zinsen und Inflation",
+   "title": "EZB erhöht Leitzins zum dritten Mal in diesem Jahr",
+   "summary": "Die EZB hebt den Einlagenzins von 2,5 auf 2,75 Prozent an und rechnet mit höherer Inflation und weniger Wachstum. Der weitere Kurs ist unklar und wird unter der Nachfolge von Christine Lagarde entschieden. Die Bank of England hielt ihren Leitzins überraschend bei 4,00 Prozent.",
+   "target_group": "beide",
+   "why_it_matters": "Der Zinsunterschied zwischen Euroraum und Schweiz bleibt gross, das beeinflusst Euro-Anlagen, Kreditkosten und Wechselkurse. Frage: Wie sind Ihre Finanzierungen und Anlagen gegenüber Zins- und Währungsänderungen positioniert?",
+   "url": "https://www.srf.ch/news/wirtschaft/geldpolitik-ezb-erhoeht-leitzins-um-0-25-prozentpunkte",
+   "source": "SRF Wirtschaft"
+  },
+  {
+   "topic": "Zinsen und Inflation",
+   "title": "Lagarde erhöht den Zins auf 2,75 %, während die Schweiz weiter bei null bleibt",
+   "summary": "Während die EZB erhöht, liegt der Schweizer Leitzins weiterhin bei null. Die Differenz zum Euroraum wächst damit.",
+   "target_group": "Privatkunden",
+   "why_it_matters": "Sparer erhalten in der Schweiz weiterhin kaum Zins auf Liquidität. Frage: Wie viel Liquidität liegt bei Ihnen ungenutzt auf dem Konto?",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOc3phZjdERHpobk1TVy1KQmN5clY3S3NSVEhhc0czM2lBd0t1enRyYmI1aFU4OXBvNFh6MXdJRXR3Yjc2R0g5WFYxcHpxYUd5N0JRb3poMEhjdm1nN0YtSklOX3lmdUxqS1dZLVFLNmJyYTJpZHd2TVpYNWRNbFF2VkRCR1pSaFFzMVh0VHA3bVBJUDdDNDJodE1VWHNVQmVTaWFDeG5MTWJ4RlUtRzVoUQ?oc=5",
+   "source": "20 Minuten"
+  },
+  {
+   "topic": "Steuern und Wohnen",
+   "title": "St. Galler Regierung plant steuerliche Vorteile für Hauseigentümer",
+   "summary": "Die St. Galler Regierung plant steuerliche Erleichterungen für Hauseigentümer. Details nennt die Meldung im Anriss nicht.",
+   "target_group": "Privatkunden",
+   "why_it_matters": "Für Eigentümer im Kanton St. Gallen kann sich die Steuerplanung rund um die Liegenschaft ändern. Frage: Welche Rolle spielt Ihr Wohneigentum in Ihrer Steuer- und Vorsorgeplanung?",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQZDJvQW9MazdtY2pJbDE0RHdUQ21lV2FaZ0RNSGlfTU14dnpuVkZDN3ZpSGxQSkZhOVFoRWg4WkNmYzJ3SUFyS0tCN0lXR1NDWGUzNk9pWlNwRWNRYWduVG5mOFJzR0g2bEpwWUE3QmdKLVRSS2FmaUY0Nm9aSEFUamllTmg1aDVBM1NSMGpMOTJfS1VWOGlWSHc2YU9ZeGRJX0k1ODc1ZnRGNlQxekhN?oc=5",
+   "source": "Nau.ch"
+  },
+  {
+   "topic": "Vorsorge und Familie",
+   "title": "Gender-Pension-Gap: Warum Betreuungsarbeit in die Vorsorge gehört",
+   "summary": "Der NZZ-Beitrag argumentiert, dass Betreuungsarbeit in der Vorsorge berücksichtigt werden sollte. Das Thema betrifft die Rentenlücke zwischen Frauen und Männern.",
+   "target_group": "Privatkunden",
+   "why_it_matters": "Wer wegen Familie weniger arbeitet, baut weniger Vorsorge auf. Frage: Wie ist die Vorsorge des Partners mit reduziertem Pensum abgesichert?",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQZWJUS3p3SkYxd1dfUmFDbXpZVGtYN3RVNFpGZUh6RE5kbHdlNU9qZmRWTkRVdUpHN3BzcGEzb01OSlZJenhydmZ2UTYzLUtNcnd6Q0hTdWpwUVNESTFldG9RVHVVTGg3VktLaTBNYVhHbG5ZN2xCakNMZ3dhU182Z0RtVjU3b002YTBocmZpdmZBa0ZienNTMUZveDF5cXlhREhhYzJyX0Q5bjlhVGI3a19DQ2xWaUtLYnRURXo2RmRJT203Zmxv?oc=5",
+   "source": "NZZ"
+  },
+  {
+   "topic": "Versicherungen",
+   "title": "GGW Group übernimmt Versicherungsgeschäft von Raiffeisen Schweiz",
+   "summary": "Die GGW Group übernimmt per 1. Januar 2027 das gruppeninterne Versicherungsgeschäft der Raiffeisen Schweiz. Dafür wurde eine Spezialgesellschaft gegründet.",
+   "target_group": "KMU-Inhaber",
+   "why_it_matters": "Neue Zuständigkeiten im Versicherungsgeschäft können Ansprechpartner verändern. Frage: Wer betreut Ihre Versicherungslösungen, und sind die Deckungen aktuell?",
+   "url": "https://www.moneycab.com/insurance/ggw-group-uebernimmt-versicherungsgeschaeft-von-raiffeisen-schweiz/",
+   "source": "moneycab"
+  },
+  {
+   "topic": "Betrieb und Nachfolge",
+   "title": "Peter Weber will Spar retten",
+   "summary": "Die bisherigen südafrikanischen Eigentümer verdienten mit den Schweizer Spar-Läden nicht genug. Nun versucht es ein Finanzmarktexperte mit Basler Familien im Rücken.",
+   "target_group": "KMU-Inhaber",
+   "why_it_matters": "Der Fall zeigt, wie Eigentümerwechsel und Finanzierung über Erfolg entscheiden. Frage: Ist Ihre Nachfolge- oder Verkaufsfinanzierung tragfähig durchgerechnet?",
+   "url": "https://www.nzz.ch/wirtschaft/peter-weber-will-den-haendler-spar-retten-kann-das-gelingen-wir-koennen-schon-rechnen-sagt-der-neue-besitzer-ld.10056081",
+   "source": "NZZ Wirtschaft"
+  },
+  {
+   "topic": "Recht und Vermögen",
+   "title": "Insiderhandel: Skan-Finanzchef tritt ab",
+   "summary": "Ein Topmanager des Baselbieter Anlagenbauers Skan soll beim Aktienkauf Insiderwissen genutzt haben. Das Bundesstrafgericht verurteilte ihn zu einer bedingten Gefängnisstrafe.",
+   "target_group": "beide",
+   "why_it_matters": "Insiderhandel wird strafrechtlich konsequent verfolgt. Frage: Kennen Sie als Verwaltungsrat oder Kader die Regeln für eigene Aktiengeschäfte?",
+   "url": "https://www.nzz.ch/wirtschaft/insiderhandel-ist-kein-kavaliersdelikt-mehr-der-finanzchef-des-pharmazulieferers-skan-tritt-ab-ld.10095346",
+   "source": "NZZ Wirtschaft"
+  }
+ ],
+ "podcast_script": "Herzlich willkommen zum täglichen Briefing zur holistischen und kundenzentrierten Finanzplanung für Privatkunden und KMU-Inhaber. Heute ist der 18. Dezember 2026. Dieser Podcast wurde von Chris mit KI-Unterstützung erstellt. Es wird keine Garantie zur Korrektheit des Inhaltes übernommen.\n\nDie Europäische Zentralbank hat gestern den Leitzins zum dritten Mal in diesem Jahr erhöht. Der Einlagenzins steigt von 2,5 auf 2,75 Prozent. Gleichzeitig rechnet die EZB mit höherer Inflation und weniger Wachstum, und der weitere Kurs ist offen, weil Christine Lagarde bald abtritt. Die Bank of England hat ihren Leitzins überraschend bei 4 Prozent belassen. In der Schweiz bleibt der Leitzins bei null. Für Privatkunden heisst das: Auf Liquidität gibt es hierzulande weiterhin kaum Zins, im Euroraum dagegen schon. Für KMU-Inhaber spielen Währung und Finanzierungskosten eine Rolle, vor allem bei Geschäften mit dem Euroraum. Eine gute Frage im Gespräch: Wie sind Ihre Anlagen und Kredite gegenüber Zins- und Währungsänderungen aufgestellt, und wie viel Geld liegt ungenutzt auf dem Konto?\n\nWeiter zu den Steuern. Die St. Galler Regierung plant steuerliche Vorteile für Hauseigentümer. Details sind noch nicht bekannt, aber für Eigentümer im Kanton lohnt sich ein Blick auf die Gesamtplanung. Fragen Sie Ihre Kunden, welche Rolle das Wohneigentum in der Steuer- und Vorsorgeplanung spielt.\n\nEin Thema mit langem Atem ist der Gender-Pension-Gap. Die NZZ argumentiert, Betreuungsarbeit gehöre in die Vorsorge. Wer wegen der Familie das Pensum reduziert, baut weniger Altersguthaben auf. Im Beratungsgespräch mit Paaren sollte man deshalb fragen, wie der Partner mit dem kleineren Pensum abgesichert ist.\n\nFür Unternehmer interessant ist der Fall Spar. Die früheren Eigentümer aus Südafrika konnten mit den Schweizer Läden nicht genug verdienen. Jetzt versucht es ein Finanzmarktexperte mit Basler Familien im Rücken. Das zeigt, wie wichtig eine tragfähige Finanzierung bei Eigentümerwechseln ist. Fragen Sie KMU-Inhaber, ob ihre Nachfolge- oder Verkaufsfinanzierung wirklich durchgerechnet ist.\n\nAuch im Versicherungsbereich tut sich etwas: Die GGW Group übernimmt per 1. Januar 2027 das gruppeninterne Versicherungsgeschäft von Raiffeisen Schweiz. Wenn sich Zuständigkeiten ändern, lohnt sich die Frage, wer die Versicherungslösungen betreut und ob die Deckungen noch passen.\n\nZum Schluss ein Fall aus dem Strafrecht: Der Finanzchef des Anlagenbauers Skan tritt ab, nachdem er wegen Insiderhandels zu einer bedingten Gefängnisstrafe verurteilt wurde. Für Verwaltungsräte und Kader ein Hinweis, die Regeln für eigene Aktiengeschäfte zu kennen.\n\nSoweit das Wichtigste für heute. Einen guten Tag und gute Gespräche."
+}
