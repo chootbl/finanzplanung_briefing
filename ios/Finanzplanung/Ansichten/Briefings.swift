@@ -197,7 +197,7 @@ struct ArchivAnsicht: View {
 private struct Platzhalter: View {
     @Environment(NewsSpeicher.self) private var news
     var body: some View {
-        if news.laedt {
+        if news.laedt || (news.verzeichnis == nil && news.fehler == nil) {
             ProgressView().frame(maxWidth: .infinity).padding(.top, 120)
         } else {
             Ladefehler(text: news.fehler ?? "Dieser Beitrag ist nicht verfügbar.")

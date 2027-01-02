@@ -17,12 +17,11 @@ struct FinanzplanungApp: App {
                 .tint(.textAkzent)
                 .preferredColorScheme(darstellung.schema)
         }
-        .onChange(of: phase) { _, neu in
+        .onChange(of: phase, initial: true) { _, neu in
             guard neu == .active else { return }
-            Task {
-                await delegate.push.statusLesen()
-                await delegate.news.laden()
-            }
+            // Getrennt, weil iOS die Frage nach dem Push-Status manchmal erst spät oder gar nicht beantwortet
+            Task { await delegate.news.laden() }
+            Task { await delegate.push.statusLesen() }
         }
     }
 }
