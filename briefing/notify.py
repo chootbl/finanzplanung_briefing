@@ -1,4 +1,4 @@
-"""Pushnachrichten: an die iOS-App (Firebase Cloud Messaging) und an ntfy.sh."""
+"""Pushnachrichten an die iOS-App (Firebase Cloud Messaging)."""
 from __future__ import annotations
 
 import json
@@ -41,22 +41,3 @@ def app(msg: dict) -> None:
     if not r.ok:
         raise RuntimeError(f"HTTP {r.status_code}: {r.text[:300]}")
     log.info("Push an die App gesendet (Thema %s).", msg["type"])
-
-
-def ntfy(msg: dict) -> None:
-    topic = os.environ.get("NTFY_TOPIC")
-    if not topic:
-        log.warning("NTFY_TOPIC fehlt, keine Pushnachricht über ntfy gesendet.")
-        return
-    actions = [{"action": "view", "label": "Lesen", "url": msg["url"]}]
-    if msg.get("audio"):
-        actions.append({"action": "view", "label": "Anhören", "url": msg["audio"]})
-    body = {"topic": topic, "title": msg["title"], "message": msg["message"], "click": msg["url"],
-            "actions": actions, "tags": ["chart_with_upwards_trend"]}
-    headers = {}
-    if os.environ.get("NTFY_TOKEN"):
-        headers["Authorization"] = f"Bearer {os.environ['NTFY_TOKEN']}"
-    r = requests.post(os.environ.get("NTFY_SERVER", "https://ntfy.sh").rstrip("/"),
-                      json=body, headers=headers, timeout=30)
-    r.raise_for_status()
-    log.info("Push über ntfy gesendet.")

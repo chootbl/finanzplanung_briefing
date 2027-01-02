@@ -63,13 +63,15 @@ def test_push_wartet_bis_zur_zeit(monkeypatch):
     assert len(slept) == 1 and 590 < slept[0] <= 600
 
 
-def test_ein_ausfall_stoppt_den_anderen_weg_nicht(site, monkeypatch):
-    def app(msg):
-        raise RuntimeError("kaputt")
+def test_ein_fehler_stoppt_die_naechste_nachricht_nicht(site, monkeypatch):
     sent = []
+    def app(msg):
+        if msg["type"] == "briefing":
+            raise RuntimeError("kaputt")
+        sent.append(msg)
     monkeypatch.setattr(notify, "app", app)
-    monkeypatch.setattr(notify, "ntfy", sent.append)
-    outbox.add({"type": "briefing", "title": "T", "message": "M", "url": BASE})
+    for art in ("briefing", "breaking"):
+        outbox.add({"type": art, "title": "T", "message": "M", "url": BASE})
     assert push.main() == 1 and len(sent) == 1
 
 

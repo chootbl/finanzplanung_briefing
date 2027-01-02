@@ -6,7 +6,7 @@ Jeden Morgen um 06:00 (Schweizer Zeit):
 2. **Zusammenfassen:** Claude (`claude-sonnet-5-5`) wählt die 5 bis 8 wichtigsten Meldungen für die KMU-Finanzplanung und schreibt Pushtext, Artikelliste und ein Podcast-Skript (4–6 Min.).
 3. **Vorlesen:** Edge-TTS (gratis, Stimme `de-DE-ConradNeural`) oder optional OpenAI TTS macht daraus ein MP3.
 4. **Veröffentlichen:** Briefing-Seite, MP3 und Podcast-Feed auf GitHub Pages (Branch `gh-pages`, nur die letzten 14 Folgen).
-5. **Push:** Sobald die Seite online ist, geht der Push an die [iOS-App](ios/README.md) (Firebase) und an [ntfy](https://ntfy.sh), aber nie vor 06:00.
+5. **Push:** Sobald die Seite online ist, geht der Push an die [iOS-App](ios/README.md) (Firebase), aber nie vor 06:00.
 
 Um 11:00 und 15:00 prüft Claude, ob seit dem Morgen etwas Dringendes passiert ist. Nur dann gibt es eine Seite unter `breaking/` und einen Push. Die Kriterien stehen in `briefing/breaking.py`, die Zeiten in `config.yaml`.
 

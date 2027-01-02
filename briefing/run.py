@@ -96,7 +96,7 @@ def main() -> int:
     if not articles:
         outbox.add({"type": "briefing", "title": "Tagesbriefing",
                     "message": "Heute gibt es keine neuen Meldungen zu Ihren Themen.",
-                    "url": base_url or "https://ntfy.sh", "not_before": push_time(now)})
+                    "url": base_url, "not_before": push_time(now)})
         return 0
 
     data = summarize.summarize([a.to_dict() for a in articles], datum_de(now), cfg)
@@ -125,7 +125,7 @@ def main() -> int:
 
     publish.write_api(site, base_url)
     outbox.add({"type": "briefing", "id": today, "title": data["headline"], "message": data["push_text"],
-                "url": f"{base_url}/{page}", "audio": f"{base_url}/{audio_rel}" if audio_rel else None,
+                "url": f"{base_url}/{page}",
                 "wait_for_url": True, "not_before": push_time(now)})
     log.info("Fertig: %s/%s", base_url, page)
     return 0

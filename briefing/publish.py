@@ -89,11 +89,9 @@ THEMEN = """<h2 class='sec'>Themen</h2><div class='grid'>
 
 def _abo(feed: str) -> str:
     return ("<h2 class='sec'>Abonnieren</h2><div class='grid'>"
-            "<div class='card'><p class='k'>Push</p><h2>Pushnachricht abonnieren</h2><ul>"
-            "<li>Gratis-App <b>ntfy</b> aus dem App Store oder Google Play installieren</li>"
-            "<li>In der App auf «+» tippen</li>"
-            "<li>Den Themennamen eingeben und «Subscribe» tippen</li></ul>"
-            "<p>Der Themenname wird nicht öffentlich angezeigt. Er kann bei Bedarf bei Chris angefordert werden.</p></div>"
+            "<div class='card'><p class='k'>Push</p><h2>Push in der iOS-App</h2>"
+            "<p>Das Tagesbriefing um 06:00 und Breaking News kommen als Push über die eigene "
+            "iPhone-App <b>Finanzplanung</b>. Sie ist in Vorbereitung und wird gratis sein.</p></div>"
             "<div class='card'><p class='k'>Podcast</p><h2>Podcast abonnieren</h2><ul>"
             "<li><b>iPhone:</b> Apple Podcasts › Mediathek › «…» › «Sendung per URL folgen»</li>"
             "<li><b>Android:</b> z.B. Pocket Casts oder AntennaPod › Podcast per Adresse hinzufügen</li></ul>"
