@@ -42,7 +42,7 @@ struct WillkommenAnsicht: View {
             VStack(alignment: .leading, spacing: 24) {
                 Image("Motiv").resizable().scaledToFit().frame(width: 72, height: 72)
                     .accessibilityHidden(true)
-                Seitentitel(marke: "Tagesbriefing", titel: "Die Themen für Ihr nächstes Kundengespräch")
+                Seitentitel(marke: "Finanzminze", titel: "Die Themen für Ihr nächstes Kundengespräch")
                 VStack(alignment: .leading, spacing: 16) {
                     punkt("Um 06:00", "Das Tagesbriefing mit den wichtigsten Meldungen zur Finanzplanung.")
                     punkt("Breaking News", "Um 11:00 und 15:00 wird geprüft, ob etwas Dringendes passiert ist. Nur dann melden wir uns.")

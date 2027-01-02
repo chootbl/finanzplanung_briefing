@@ -1,7 +1,10 @@
-# Finanzplanung für iOS
+# Finanzminze für iOS
 
 Native App (SwiftUI, ab iOS 17) im Design von outoftheboxlab. Sie liest die Daten der Website
 (`api/v1/index.json` und `briefings/<Datum>.json`), spielt den Podcast und empfängt Push.
+
+Die App heisst Finanzminze. Projekt, Bundle-ID und Webadresse behalten den früheren Namen `finanzplanung`,
+weil die Bundle-ID bei Apple und Firebase registriert ist.
 
 Öffnen: `ios/Finanzplanung.xcodeproj` in Xcode 26 oder neuer. Im Simulator läuft die App ohne weitere
 Einrichtung, aber ohne echten Push.

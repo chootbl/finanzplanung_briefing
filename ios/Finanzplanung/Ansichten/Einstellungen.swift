@@ -32,7 +32,7 @@ struct EinstellungenAnsicht: View {
                 .pickerStyle(.segmented)
             }
             abschnitt("Über") {
-                Text("Das Tagesbriefing ist ein privates Projekt im Prototyp-Stadium. Die Inhalte werden mit KI-Unterstützung aus öffentlichen Quellen zusammengefasst. Es wird keine Garantie für Richtigkeit und Vollständigkeit übernommen. Das Briefing ist keine Anlage-, Steuer- oder Rechtsberatung und ersetzt keine fachliche Prüfung.")
+                Text("Finanzminze ist ein privates Projekt im Prototyp-Stadium. Die Inhalte werden mit KI-Unterstützung aus öffentlichen Quellen zusammengefasst. Es wird keine Garantie für Richtigkeit und Vollständigkeit übernommen. Das Briefing ist keine Anlage-, Steuer- oder Rechtsberatung und ersetzt keine fachliche Prüfung.")
                     .font(.callout).foregroundStyle(Color.schriftGedaempft)
                 Link(destination: URL(string: "https://outoftheboxlab.ch")!) {
                     Image("Logo").resizable().scaledToFit().frame(width: 171)

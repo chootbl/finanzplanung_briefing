@@ -123,7 +123,7 @@ final class PodcastPlayer {
         guard let folge else { return }
         MPNowPlayingInfoCenter.default().nowPlayingInfo = [
             MPMediaItemPropertyTitle: folge.headline,
-            MPMediaItemPropertyArtist: "Tagesbriefing Finanzplanung",
+            MPMediaItemPropertyArtist: "Finanzminze",
             MPMediaItemPropertyPlaybackDuration: dauer,
             MPNowPlayingInfoPropertyElapsedPlaybackTime: position,
             MPNowPlayingInfoPropertyPlaybackRate: laeuft ? Double(tempo) : 0,
