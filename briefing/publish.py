@@ -18,6 +18,7 @@ def datum(iso: str) -> str:
     return f"{d}. {MONATE[m - 1]} {y}"
 
 ICONS = Path(__file__).resolve().parent.parent / "assets" / "icon"
+SCHIRME = ICONS.parent / "app"  # Bilder der iPhone-App, aus dem UI-Test
 
 # Design: outoftheboxlab (dunkel, Mint, Systemschrift, ✦ als Funke)
 CSS = """:root{color-scheme:dark;--bg:#14171a;--surface:#1f2f2e;--line:#2b3134;--strong:#294342;
@@ -56,12 +57,20 @@ b{color:var(--head);font-weight:600}
 .top{display:flex;flex-wrap:wrap;gap:.2rem 1.5rem;align-items:center;justify-content:space-between;padding:1rem 0;margin:0 0 2rem;border-bottom:1px solid var(--line)}
 .top nav,footer nav{display:flex;flex-wrap:wrap;gap:0 1.3rem}.top nav a,footer nav a{padding:.6rem 0;color:var(--head)}
 .top nav a:hover,footer nav a:hover,.top nav [aria-current]{color:var(--accent)}
+.top nav{margin-left:auto}.otbl{display:inline-flex;align-items:center;min-height:44px}
+.zurueck{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0 1rem;border:1px solid var(--accent);border-radius:6.5px;color:var(--head)}
+.zurueck:hover{background:var(--accent);color:var(--on-accent)}
+@media(max-width:640px){.top nav{order:3;width:100%;margin:0}}
 .start{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.5rem 0 2.2rem}
 .btn,.store{display:inline-flex;align-items:center;min-height:48px;padding:0 1.25rem;border:1px solid var(--accent);border-radius:6.5px;font-weight:600}
 .btn,a.store{background:var(--accent);color:var(--on-accent)}.btn:hover,a.store:hover{background:var(--head);color:var(--on-accent)}
 span.store{border-style:dashed;color:var(--head)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
-.otbl{display:inline-block;line-height:0}.otbl img{height:auto}.flogo{margin-top:1.2rem}
+.otbl{line-height:0}.otbl img{height:auto}.flogo{margin-top:1.2rem}
+.shots{display:flex;gap:1.1rem;overflow-x:auto;scroll-snap-type:x proximity;margin:1rem 0 0;padding-bottom:.6rem}
+.shots figure{margin:0;flex:1 0 200px;scroll-snap-align:start}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:22px}
+.shots figcaption{margin-top:.7rem;color:var(--head);font-size:.9rem;line-height:1.45}
 .brand{display:flex;align-items:center;gap:.9rem}.brand img{width:3.1rem;height:3.1rem;flex:none}h2.sec{margin:2.4rem 0 .2rem}
 footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--text);
 font:.8rem/1.5 var(--sans);clear:both}footer nav{margin-top:.6rem}
@@ -98,6 +107,18 @@ THEMEN = """<h2 class='sec'>Themen</h2><div class='grid'>
 <li>Gesundheit &amp; Pflege</li><li>Wohnen</li><li>Arbeit</li><li>Wirtschaft</li><li>Politik</li></ul></div></div>"""
 
 
+APP = ("<h2 class='sec' id='app'>Ein Blick in die App</h2>"
+       "<div class='shots' role='region' aria-labelledby='app' tabindex='0'>" + "".join(
+           f"<figure><img src='app/{datei}.webp' width='600' height='1304' loading='lazy' alt='{alt}'>"
+           f"<figcaption>{text}</figcaption></figure>" for datei, alt, text in (
+               ("start", "Startbildschirm der App: Tagesbriefing um 06:00, Breaking News und Podcast.",
+                "Push am Morgen und wenn etwas Dringendes passiert."),
+               ("meldungen", "Zwei Meldungen zur AHV, je mit Einordnung und Frage für das Kundengespräch.",
+                "Jede Meldung mit Einordnung, Frage fürs Gespräch und Quelle."),
+               ("podcast", "Liste der Podcast-Folgen, die Folge von heute läuft.",
+                "Das Briefing als Podcast, auch unterwegs."))) + "</div>")
+
+
 def _abo(feed: str) -> str:
     return ("<h2 class='sec' id='abonnieren'>Abonnieren</h2><div class='grid'>"
             "<div class='card'><p class='k'>Push</p><h2>Push in der iOS-App</h2>"
@@ -120,7 +141,8 @@ def _page(title: str, body: str, root: str = "", current: str = "") -> str:
             f'<link rel="apple-touch-icon" href="{root}icon/apple-touch-icon.png">'
             f'<title>{html.escape(title)}</title><style>{CSS}</style></head>'
             f'<body>'
-            f'<header class="top">{_logo(root, 170)}<nav aria-label="Hauptnavigation">{nav}</nav></header>'
+            f'<header class="top">{_logo(root, 170)}<nav aria-label="Hauptnavigation">{nav}</nav>'
+            f'<a class="zurueck" href="https://outoftheboxlab.ch"><span aria-hidden="true">←</span>Zurück</a></header>'
             f'<main>{body}</main>{FOOTER.replace("{LOGO}", _logo(root, 150)).replace("{ROOT}", root)}</body></html>')
 
 
@@ -314,6 +336,9 @@ def write_info(site: Path) -> None:
 
 def write_index(site: Path, pc: dict, base_url: str) -> None:
     copy_icons(site)
+    (site / "app").mkdir(exist_ok=True)
+    for f in SCHIRME.glob("*.webp"):
+        (site / "app" / f.name).write_bytes(f.read_bytes())
     write_info(site)
     alle = sorted((site / "briefings").glob("*.json"), reverse=True)
     neu, alt = alle[:NEUESTE], alle[NEUESTE:]
@@ -325,7 +350,7 @@ def write_index(site: Path, pc: dict, base_url: str) -> None:
             "<p>Jeden Morgen die wichtigsten Meldungen für eine ganzheitliche Finanzplanung in der Schweiz, kurz "
             "eingeordnet und mit Quelle. Für Beraterinnen und Berater von Privatkunden und KMU.</p>"
             f"<div class='start'>{lesen}{STORE}</div>"
-            + ZWECK
+            + APP + ZWECK
             + "<h2 class='sec'>Aktuelle Briefings</h2>"
             + f"<ul class='list'>{''.join(_row(js) for js in neu)}</ul>" + archiv_link
             + THEMEN + _abo(f"{base_url}/feed.xml"))
