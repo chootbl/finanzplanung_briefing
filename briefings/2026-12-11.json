@@ -1,0 +1,79 @@
+{
+ "headline": "SNB bleibt bei null, Zinswende 2027 in Sicht – Lohnschutz und Pharma im Fokus",
+ "push_text": "Die SNB hält den Leitzins bei null, doch 2027 dürften die Zinsen steigen. Das betrifft SARON-Hypotheken und Anlagen. Zudem bestätigt das Parlament den Lohnschutz, und der Pharmastandort steht unter Druck.",
+ "items": [
+  {
+   "topic": "Zinsen und Hypotheken",
+   "title": "Wechsel in die Festhypothek? SNB dürfte 2027 den Leitzins erhöhen",
+   "summary": "Die Nationalbank dürfte nächstes Jahr den Leitzins anheben, wie der Tages-Anzeiger berichtet. Immobilienbesitzer müssen sich überlegen, ob sie von der SARON-Hypothek in eine Festhypothek wechseln.",
+   "target_group": "Privatkunden",
+   "why_it_matters": "Bei variablen Hypotheken steigt das Zinsrisiko, und das Budget der Kunden hängt direkt davon ab. Frage ins Kundengespräch: Wie viel höhere Hypothekarzinsen verkraftet Ihr Budget, und wann läuft Ihre Hypothek aus?",
+   "url": "https://www.tagesanzeiger.ch/festhypothek-lohnt-sich-der-wechsel-von-der-saron-hypothek-422166435825",
+   "source": "Tages-Anzeiger Wirtschaft"
+  },
+  {
+   "topic": "Geldpolitik",
+   "title": "SNB bleibt bei null – höhere Zinsen im ersten Halbjahr 2027 erwartet",
+   "summary": "Die Nationalbank hält am Nullzins fest. Der Tages-Anzeiger erwartet das Ende der Nullzinsen im ersten Halbjahr 2027. Auch finews.ch sieht den eigentlichen Lackmustest für die Geldpolitik erst noch bevorstehen.",
+   "target_group": "beide",
+   "why_it_matters": "Sparer, Anleger und Firmen mit Krediten müssen mit einer Zinswende rechnen. Frage: Ist Ihre Liquidität und Finanzierung auf steigende Zinsen ausgerichtet?",
+   "url": "https://www.tagesanzeiger.ch/snb-leitzins-ende-der-nullzinsen-im-ersten-halbjahr-2027-696711718462",
+   "source": "Tages-Anzeiger Wirtschaft"
+  },
+  {
+   "topic": "Börse",
+   "title": "Zinsangst belastet Börsen: SMI unter 15'000, Dow minus 3,13 Prozent",
+   "summary": "Der SMI fiel am Donnerstag um 1,39 Prozent auf 14'918 Punkte. Der Dow verlor 3,13 Prozent. Hintergrund sind Inflationsdaten und Sorgen vor weiteren US-Zinserhöhungen.",
+   "target_group": "Privatkunden",
+   "why_it_matters": "Kursverluste können Vorsorge- und Anlageportfolios belasten. Frage: Passt Ihre Risikofähigkeit noch zur aktuellen Aufteilung Ihres Vermögens?",
+   "url": "https://www.moneycab.com/maerkte/us-eroeffnung-erwartung-weiterer-zinserhoehungen-lastet-auf-der-stimmung/",
+   "source": "moneycab"
+  },
+  {
+   "topic": "Arbeitsmarkt",
+   "title": "Parlament bestätigt Lohnschutzpaket zu den Bilateralen III",
+   "summary": "Nach dem Ständerat hat auch der Nationalrat das Lohnschutzpaket bestätigt, den Sozialpartnerkompromiss. Der Gewerbeverband kritisiert, Massnahme 14 schwäche den liberalen Arbeitsmarkt zulasten der Arbeitgeber.",
+   "target_group": "KMU-Inhaber",
+   "why_it_matters": "Neue Regeln können die Personalkosten und Pflichten von Betrieben verändern. Frage: Welche Auswirkungen hat der Lohnschutz auf Ihre Lohnkosten und Ihre Planung?",
+   "url": "https://www.moneycab.com/schweiz/parlament-bestaetigt-eu-lohnschutzpaket-der-sozialpartner/",
+   "source": "moneycab"
+  },
+  {
+   "topic": "Pharma und Zölle",
+   "title": "Pharmastandort Schweiz unter Druck durch Trumps Forderungen",
+   "summary": "Seit der US-Präsident tiefere Preise und mehr Investitionen in den USA verlangt, tobt ein Kampf um Kosten und Arbeitsplätze. Die Branche wartet gespannt auf die Antwort des Bundesrats.",
+   "target_group": "beide",
+   "why_it_matters": "Der Entscheid betrifft Arbeitsplätze, Zulieferer und Pharmaaktien in Portfolios. Frage: Wie stark hängen Ihr Job, Ihr Betrieb oder Ihr Depot von der Pharmabranche ab?",
+   "url": "https://www.nzz.ch/wirtschaft/was-setzt-der-bundesrat-trumps-forderungen-entgegen-um-den-pharmastandort-schweiz-zu-retten-ld.10088372",
+   "source": "NZZ Wirtschaft"
+  },
+  {
+   "topic": "Politik und KMU",
+   "title": "Marco Chiesa übernimmt das Wirtschaftsdepartement",
+   "summary": "Der neue SVP-Bundesrat Marco Chiesa erbt das Departement von Guy Parmelin. Der Gewerbeverband sieht darin ein starkes Signal für die KMU. Offen sind Freihandelsabkommen und EU-Verträge.",
+   "target_group": "KMU-Inhaber",
+   "why_it_matters": "Die Wirtschaftspolitik prägt Rahmenbedingungen für Exporte und Handel. Frage: Welche Handelsbeziehungen sind für Ihren Betrieb entscheidend?",
+   "url": "https://www.moneycab.com/schweiz/svp-bundesrat-marco-chiesa-erbt-parmelins-wirtschaftsdepartement/",
+   "source": "moneycab"
+  },
+  {
+   "topic": "Anlagen",
+   "title": "Julius Bär erwartet härteres Börsenjahr 2027",
+   "summary": "Julius Bär rechnet damit, dass die KI-Investitionen 2027 langsamer wachsen. Der europäischen Industrie traut die Bank mehr zu. Favoriten in der Schweiz sind Lindt & Sprüngli, Sunrise und Holcim.",
+   "target_group": "Privatkunden",
+   "why_it_matters": "Die Einschätzung dient als Anlass, die Anlagestrategie zu überprüfen. Frage: Wie stark sind Ihre Anlagen auf KI-Themen konzentriert?",
+   "url": "https://www.finews.ch/news/finanzplatz/74949-julius-baer-haerteres-boersenjahr-aktienfavoriten-philipp-lienhardt-christian-gattiker-ericsson-lindt-sunrise-holcim-ki-boom-us-aufschwung-smi",
+   "source": "finews.ch"
+  },
+  {
+   "topic": "Gesundheitskosten",
+   "title": "Höhere Medikamentenpreise: Massnahmen liegen auf dem Tisch",
+   "summary": "SRF berichtet über Massnahmen im Zusammenhang mit höheren Medikamentenpreisen. Details liefert der Anrisstext nicht.",
+   "target_group": "Privatkunden",
+   "why_it_matters": "Höhere Medikamentenkosten könnten Prämien und Selbstbehalte treiben. Frage: Ist Ihr Gesundheitsbudget auf steigende Kosten ausgelegt?",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOLXc3WjdnSGRHYnR6SEtKQzdJMDFLTmU5am5BbTl4Ni1vbERlcHltZXRkRFl5TWZBX29uc1hTelUySHNLSmJmOTZGYWVwUGNmTDI5QVFLQ1plY2xnUnF5N0NlZENDbmpBTlVvQUFYUHRkODZyTzJBYVh6U1Q5aUJVZlk5cE5NYll5QVUzZTBDcTROZHFxWGQ2OXlYY2xVcGhxZnJ0ZjNjMTVEQjdPZHd1TTFlaGw?oc=5",
+   "source": "SRF"
+  }
+ ],
+ "podcast_script": "Herzlich willkommen zum täglichen Briefing zur holistischen und kundenzentrierten Finanzplanung für Privatkunden und KMU-Inhaber. Heute ist der 11. Dezember 2026. Dieser Podcast wurde von Chris mit KI-Unterstützung erstellt. Es wird keine Garantie zur Korrektheit des Inhaltes übernommen.\n\nDie Nationalbank hat gestern den Leitzins bei null belassen. Doch Beobachter rechnen damit, dass die Nullzinsen im ersten Halbjahr 2027 enden. Für Hausbesitzer mit SARON-Hypothek stellt sich damit die Frage, ob sie in eine Festhypothek wechseln. Der Tages-Anzeiger beleuchtet genau diese Überlegung. Im Gespräch lohnt sich die Frage: Wie viel höhere Zinsen verkraftet das Budget, und wann läuft die Hypothek aus? Auch KMU mit Krediten sollten ihre Finanzierung prüfen.\n\nZinssorgen belasteten gestern auch die Börsen. Der SMI fiel unter 15'000 Punkte, der Dow verlor über drei Prozent. Hintergrund sind US-Inflationsdaten und die Aussicht auf weitere Zinserhöhungen in den USA. Für Privatkunden ist das ein guter Anlass, die Risikofähigkeit zu besprechen. Dazu passt die Einschätzung von Julius Bär: Die Bank erwartet ein härteres Börsenjahr, weil die KI-Investitionen langsamer wachsen dürften. Fragen Sie Kunden, wie stark ihr Depot auf ein einziges Thema konzentriert ist.\n\nIn der Politik hat das Parlament das Lohnschutzpaket zu den Bilateralen III bestätigt. Gewerkschaften sprechen von einem Etappensieg. Der Gewerbeverband kritisiert vor allem Massnahme 14 und sieht neue Privilegien zulasten der Arbeitgeber. Für KMU-Inhaber heisst das: Sie sollten prüfen, was die neuen Regeln für Lohnkosten und Personalplanung bedeuten könnten.\n\nNeu im Wirtschaftsdepartement ist Marco Chiesa. Er übernimmt von Guy Parmelin, und der Gewerbeverband begrüsst die Wahl. Auf seinem Tisch liegen Freihandelsabkommen und EU-Verträge. Für exportorientierte Betriebe ist das relevant, denn die Frage lautet, wie abhängig sie von einzelnen Märkten sind.\n\nSchliesslich der Pharmastandort. Seit US-Präsident Trump tiefere Medikamentenpreise und mehr Investitionen in Amerika verlangt, geht es um Kosten und Arbeitsplätze. Die Branche wartet gespannt auf die Antwort des Bundesrats. Das betrifft Angestellte, Zulieferer und auch Pharmaaktien in Portfolios. Ebenfalls diskutiert werden Massnahmen gegen höhere Medikamentenpreise. Für Privatkunden stellt sich die Frage, ob ihr Gesundheitsbudget auf steigende Kosten ausgelegt ist.\n\nDas war das Briefing für heute. Zinsen, Arbeitsmarkt und Handelspolitik verändern die Planung Ihrer Kunden. Es lohnt sich, sie jetzt gezielt darauf anzusprechen."
+}

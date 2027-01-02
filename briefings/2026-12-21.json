@@ -1,0 +1,70 @@
+{
+ "headline": "Pensionskassen-Zinsen, Mietrecht und KI-Jobs: Das zählt zum Jahresende",
+ "push_text": "Pensionskassen legen die Verzinsung des Alterskapitals offen, beim Mietrecht rückt die Anpassung an ortsübliche Mieten in den Fokus. Dazu: KI verändert den Arbeitsmarkt, Gemeinden wollen an SNB-Gewinne.",
+ "items": [
+  {
+   "topic": "Vorsorge",
+   "title": "So hoch verzinsen die Pensionskassen jetzt das Alterskapital",
+   "summary": "Blick berichtet, mit welchem Satz die Pensionskassen das Alterskapital verzinsen. Der Anrisstext nennt keine Zahlen, die Verzinsung bestimmt aber das Wachstum des Vorsorgeguthabens.",
+   "target_group": "beide",
+   "why_it_matters": "Die Verzinsung wirkt direkt auf die spätere Rente und auf die Entscheidung zwischen Rente und Kapitalbezug. Frage: Wie hoch ist der Zins bei Ihrer Kasse, und ist ein Einkauf noch sinnvoll?",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQWHJaUG5xeVJuenVPWmhYX1VoVllaeW9IUkRKZnlYdkp0eXR1SGlCV3AwU0YzQXB4NjAxY25LazNUOXdUZEJUQW00NG1DaEpkbEt3U19pbXpxU0NpQ2k5bVFmOEVHR2ZJSjNZb2VVZ2dfR1JTVmNBekpUWnpyZmR3Y0ZlTUVQcmhEaVo5czNBWGx0ZlB2eXpqZFpJX2xudw?oc=5",
+   "source": "Blick"
+  },
+  {
+   "topic": "Mieten",
+   "title": "Mietzinserhöhung: Anpassung an ortsübliche Mieten als Standard",
+   "summary": "SRF thematisiert, dass bei Mietzinserhöhungen die Anpassung an ortsübliche Mieten zum Standard werden soll. Details zum Stand der Vorlage liefert der Anrisstext nicht.",
+   "target_group": "Privatkunden",
+   "why_it_matters": "Mieter müssten mit höheren Wohnkosten rechnen, Vermieter könnten Renditen anpassen. Frage: Wie stark verträgt Ihr Budget eine Mieterhöhung?",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNcFg3amdKTV83ZFJKNS11N1VxZVpidlpfWnE4b1VhSWNxeVd4Tlc3MnU3aWtfZFloM0M4OFhuV3dZTGFYR255a1FRb3FHanpPVHZjZ3B6OUx3VTV4dl9BdUNXTEtWY1pzSWpic2V0UG5uUTJva05iTDA1U0RnbVd5c1hjcm5kVENkUkdhMUt1RjVtck5jM1dyVGU3OU82eWxCMlVCMU9LemRLQ3JJUUJteERqeDkzSWp6RXozM2xDbXI?oc=5",
+   "source": "SRF"
+  },
+  {
+   "topic": "Mieten",
+   "title": "Luxuswohnungen bleiben leer – UBS senkt Mieten um 2000 Franken",
+   "summary": "Laut Blick bleiben Luxuswohnungen der UBS leer, weshalb die Mieten um 2000 Franken gesenkt werden. Im oberen Segment scheint die Nachfrage Grenzen zu haben.",
+   "target_group": "Privatkunden",
+   "why_it_matters": "Der Immobilienmarkt ist nicht überall gleich angespannt, das betrifft Anlageimmobilien und Mietentscheide. Frage: Wie robust ist Ihre Mietertragsrechnung bei Leerstand?",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxORjFkd2d3dlNYX2piMWtjMllpMmN4R0tjTUQySlFtc0RHY0UxUHpCdDEtTnFBTHV3dTZWeXFYZ2J5MjhDT2YwRllVd0RCZzNMZ3d1VnNoOEJCdmR0bXkwdXZwVXBtdFdVSzJYTkV6UkNYV0RPeThRMEhfU25Nbi1nM3VDT2hudU51WEdBcUFrTy1QT0RsLVZsbVhVSQ?oc=5",
+   "source": "Blick"
+  },
+  {
+   "topic": "Arbeitsmarkt",
+   "title": "KI hat bereits Zehntausende arbeitslos gemacht: Das erwartet uns 2027",
+   "summary": "Der Tages-Anzeiger fragt, ob KI-Tools auch 2027 viele Arbeitskräfte ersetzen. Er nennt drei Gründe dafür und drei dagegen.",
+   "target_group": "beide",
+   "why_it_matters": "Das Risiko eines Stellenverlusts gehört in die Budget- und Reserveplanung. Frage: Wie lange reichen Ihre Reserven bei Einkommensausfall, und wie ist Ihr Betrieb betroffen?",
+   "url": "https://www.tagesanzeiger.ch/ki-und-arbeitslosigkeit-wie-schlimm-wird-es-2027-158918128841",
+   "source": "Tages-Anzeiger Wirtschaft"
+  },
+  {
+   "topic": "KMU",
+   "title": "Wer KI mietet, gibt seine Firmendaten preis",
+   "summary": "Die NZZ warnt vor einem Risiko für Schweizer KMU, die KI-Dienste mieten und dabei Firmendaten preisgeben.",
+   "target_group": "KMU-Inhaber",
+   "why_it_matters": "Datenschutz und Geschäftsgeheimnisse beeinflussen den Wert eines Betriebs. Frage: Welche Firmendaten fliessen in KI-Tools, und gibt es Regeln dafür?",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNWnF6bVVhYndoc2FMcm95T1NpS2NTYVJpN2xPNG8tUllOMmhpZ2Z1MmdtQnAyYmZ3blZINU1BaTNJa3cwNnQ5RkJCbWZVU1hIS1AxLXRPT3JzZVVlX1ZGUTJiZ1E3SXFOczJfYzczc01HcmZ0WEMyb3hoLXoyYTBSMG5JUFNNc3ZhdUY2SU9PTW1FWmdCa2hGa0FfWDBpaVRP?oc=5",
+   "source": "NZZ"
+  },
+  {
+   "topic": "Staatsfinanzen",
+   "title": "Gemeinden wollen an die Gewinne der Nationalbank",
+   "summary": "Die NZZ berichtet, dass die Gemeinden Anspruch auf SNB-Gewinne erheben. Das Volk hat das letzte Wort.",
+   "target_group": "beide",
+   "why_it_matters": "Eine Abstimmung könnte die Verteilung öffentlicher Mittel und damit Steuerdruck und Leistungen beeinflussen. Frage: Wie würde sich das auf Ihre Steuerlast auswirken?",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPck1GYXNCb255cjFlZXdzcDE3T2F4LUt2TS1VaXByS19oNjJqUkU2LWdRVUd1Z3FEenlETUg0ODBvSWkyVVpqWDMwUWp0S3RfUUhZeldEQVZZMnBjMDE1bGF5WGpHbmJWUXN6OXJCRmhneEc1SUhEY0dhOWVGQU9zdDU5dGVlUmxmeXFLdHBMVWdqeVdfYlE?oc=5",
+   "source": "NZZ"
+  },
+  {
+   "topic": "Nachlass",
+   "title": "Schweizer Willensvollstrecker in Frankreich nicht anerkannt",
+   "summary": "Ein Beitrag zeigt, dass Schweizer Willensvollstrecker in Frankreich nicht ohne Weiteres anerkannt werden. Es geht um Befugnisse für Haus, Konto und Klage.",
+   "target_group": "Privatkunden",
+   "why_it_matters": "Wer Vermögen im Ausland hat, braucht eine abgestimmte Nachlassplanung. Frage: Besitzen Sie Immobilien oder Konten im Ausland, und ist das Testament dafür geeignet?",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQUG9KX1BieFdFTE11T01ReDNYQ095RjJIM3BfRmZJUldxNXotQm9HTm1qM3haVUZQSmQxOWhEa2ZRcGdHczFBcmFtZ21ta0RnSUJmZFRldUljSnZkTFRReEI5dFFtdE5vZU1odm5MaFU0cE14NmtEMUY4RExDNHZzU3hBOTJPanNZVmswSVdmYXlEWk55VFFjY09TUHJ4WTZVaHRVYg?oc=5",
+   "source": "Hassan KOHEN"
+  }
+ ],
+ "podcast_script": "Herzlich willkommen zum täglichen Briefing zur holistischen und kundenzentrierten Finanzplanung für Privatkunden und KMU-Inhaber. Heute ist der 21. Dezember 2026. Dieser Podcast wurde von Chris mit KI-Unterstützung erstellt. Es wird keine Garantie zur Korrektheit des Inhaltes übernommen.\n\nWir beginnen mit der Vorsorge. Blick berichtet, wie hoch die Pensionskassen das Alterskapital jetzt verzinsen. Zahlen liefert die Meldung nicht, aber der Zins entscheidet mit, wie stark das Guthaben wächst. Für Privatkunden und KMU-Inhaber lohnt sich die Frage: Wie schneidet die eigene Kasse ab, und lohnt sich ein Einkauf noch? Auch bei der Wahl zwischen Rente und Kapital spielt das eine Rolle.\n\nDas zweite Thema ist das Wohnen. Laut SRF soll bei Mietzinserhöhungen die Anpassung an ortsübliche Mieten zum Standard werden. Für Mieter könnte das höhere Wohnkosten bedeuten, für Vermieter mehr Spielraum. Dazu passt eine Meldung aus dem oberen Segment: Die UBS senkt bei leerstehenden Luxuswohnungen die Mieten um 2000 Franken. Der Markt ist also nicht überall gleich angespannt. Im Gespräch fragen Sie Mieter, wie viel Reserve das Budget bei einer Mieterhöhung hat, und Eigentümer von Renditeobjekten, wie sie mit Leerstand rechnen.\n\nDann der Arbeitsmarkt. Der Tages-Anzeiger fragt, ob KI auch 2027 viele Arbeitskräfte ersetzt. Zehntausende Stellen seien bereits betroffen. Für Angestellte heisst das: Die Reserve für einen Einkommensausfall gehört in jede Planung. Für KMU-Inhaber stellt sich die Frage, wo KI im Betrieb Chancen bringt.\n\nDazu passt ein Hinweis der NZZ an die KMU: Wer KI-Dienste mietet, gibt unter Umständen Firmendaten preis. Das ist auch eine Frage des Unternehmenswerts, denn Geschäftsgeheimnisse zählen bei einer Nachfolge oder einem Verkauf. Fragen Sie Ihre Unternehmerkunden, welche Daten in solche Tools fliessen und ob es interne Regeln gibt.\n\nPolitisch interessant ist, dass die Gemeinden an die Gewinne der Nationalbank wollen. Das Volk hat das letzte Wort. Es geht um die Verteilung öffentlicher Mittel, und damit mittelbar um Steuern und Leistungen. Es lohnt sich, das Thema im Auge zu behalten.\n\nZum Schluss der Nachlass. Ein Beitrag zeigt, dass Schweizer Willensvollstrecker in Frankreich nicht ohne Weiteres anerkannt werden, etwa bei Haus, Konto und Klage. Wer Vermögen im Ausland besitzt, sollte Testament und Vollstreckung darauf abstimmen. Fragen Sie Ihre Kunden, ob sie Immobilien oder Konten im Ausland haben und ob die Nachlassplanung das berücksichtigt.\n\nDas war das Briefing für heute. Bis zum nächsten Mal."
+}

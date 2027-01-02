@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14171a"><link rel="icon" type="image/svg+xml" href="icon/icon.svg"><link rel="icon" type="image/png" sizes="32x32" href="icon/favicon-32.png"><link rel="apple-touch-icon" href="icon/apple-touch-icon.png"><title>Finanzminze – outoftheboxlab</title><style>:root{color-scheme:dark;--bg:#14171a;--surface:#1f2f2e;--line:#2b3134;--strong:#294342;
+--text:#a3adaa;--accent:#7fc9c2;--on-accent:#10201f;--head:#eef1f0;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{background:var(--bg)}
+body{margin:0 auto;max-width:760px;padding:0 1.25rem 3rem;background:var(--bg);color:var(--text);
+font:400 1.02rem/1.6 var(--sans)}
+.eyebrow,.meta{font-family:var(--sans)}
+.eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;font-weight:600;margin:0 0 .6rem}
+h1,h2{font-family:var(--sans);color:var(--head);font-weight:600;line-height:1.2}
+h1{font-size:2.1rem;margin:0 0 .5rem}h2{font-size:1.2rem;margin:0 0 .35rem}
+.lead{color:var(--head);font-size:1.1rem;margin:.2rem 0 .4rem}
+.meta{color:var(--text);font-size:.85rem;margin:.2rem 0 .8rem}
+.card{background:var(--surface);border-radius:6.5px;padding:1.2rem 1.35rem;margin:1rem 0}
+.card p{margin:.45rem 0}
+.why{border-left:3px solid var(--accent);padding:.15rem 0 .15rem .8rem;color:var(--head)}
+.why::before{content:'✦ ';color:var(--accent)}
+a{color:var(--accent);text-decoration:none;font-family:var(--sans);font-weight:600}
+a:hover{color:var(--head)}
+.back{font-size:.85rem}
+audio{width:100%;margin:1rem 0 .5rem;border-radius:999px}
+code{font:.85rem/1.4 ui-monospace,Menlo,monospace;background:var(--bg);color:var(--head);
+padding:.35rem .55rem;border-radius:6px;word-break:break-all;display:inline-block}
+.list{list-style:none;padding:0;margin:0}.list li{margin:0}
+.list a{display:block;background:var(--surface);border-radius:6.5px;padding:.85rem 1.1rem;margin:.55rem 0;
+color:var(--head);font-weight:400}.list a:hover{background:var(--strong)}
+.list .d{display:block;color:var(--accent);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.grid .card{margin:0}
+.k{color:var(--accent);font:600 .72rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;margin:0 0 .6rem}
+.card ul{list-style:none;padding:0;margin:.4rem 0}.card li{margin:.3rem 0;padding-left:1.3em;text-indent:-1.3em}
+.card li::before{content:'✦';color:var(--accent);display:inline-block;width:1.3em;text-indent:0}
+.card ul.two{columns:2 9.5rem;column-gap:1rem}.card ul.two li{break-inside:avoid;margin:0 0 .45rem}
+b{color:var(--head);font-weight:600}
+.more{margin:.9rem 0 0 .2rem}
+.top{display:flex;flex-wrap:wrap;gap:.2rem 1.5rem;align-items:center;justify-content:space-between;padding:1rem 0;margin:0 0 2rem;border-bottom:1px solid var(--line)}
+.top nav,footer nav{display:flex;flex-wrap:wrap;gap:0 1.3rem}.top nav a,footer nav a{padding:.6rem 0;color:var(--head)}
+.top nav a:hover,footer nav a:hover,.top nav [aria-current]{color:var(--accent)}
+.top nav{margin-left:auto}.otbl{display:inline-flex;align-items:center;min-height:44px}
+.zurueck{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0 1rem;border:1px solid var(--accent);border-radius:6.5px;color:var(--head)}
+.zurueck:hover{background:var(--accent);color:var(--on-accent)}
+@media(max-width:640px){.top nav{order:3;width:100%;margin:0}}
+.start{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.5rem 0 2.2rem}
+.btn,.store{display:inline-flex;align-items:center;min-height:48px;padding:0 1.25rem;border:1px solid var(--accent);border-radius:6.5px;font-weight:600}
+.btn,a.store{background:var(--accent);color:var(--on-accent)}.btn:hover,a.store:hover{background:var(--head);color:var(--on-accent)}
+span.store{border-style:dashed;color:var(--head)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.otbl{line-height:0}.otbl img{height:auto}.flogo{margin-top:1.2rem}
+.shots{display:flex;gap:1.1rem;overflow-x:auto;scroll-snap-type:x proximity;margin:1rem 0 0;padding-bottom:.6rem}
+.shots figure{margin:0;flex:1 0 200px;scroll-snap-align:start}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:22px}
+.shots figcaption{margin-top:.7rem;color:var(--head);font-size:.9rem;line-height:1.45}
+.brand{display:flex;align-items:center;gap:.9rem}.brand img{width:3.1rem;height:3.1rem;flex:none}h2.sec{margin:2.4rem 0 .2rem}
+footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--text);
+font:.8rem/1.5 var(--sans);clear:both}footer nav{margin-top:.6rem}
+@media(max-width:560px){h1{font-size:1.7rem}h1.brand{flex-wrap:wrap;gap:.6rem;font-size:1.6rem;overflow-wrap:anywhere}.grid{grid-template-columns:1fr}}</style></head><body><header class="top"><a class="otbl" href="https://outoftheboxlab.ch" title="outoftheboxlab.ch"><img src="icon/otbl_logo_horizontal_dark.svg" alt="outoftheboxlab" width="170"></a><nav aria-label="Hauptnavigation"><a href="index.html" aria-current=page>Briefing</a><a href="hilfe.html">Hilfe</a><a href="datenschutz.html">Datenschutz</a></nav><a class="zurueck" href="https://outoftheboxlab.ch"><span aria-hidden="true">←</span>Zurück</a></header><main><p class='eyebrow'>Vorsorge · Steuern · Nachfolge · Vermögen</p><h1 class='brand'><img src='icon/icon.svg' alt=''>Finanzminze</h1><p class='lead'>In fünf Minuten wissen, was Ihre Kundschaft heute beschäftigt.</p><p>Jeden Morgen die wichtigsten Meldungen für eine ganzheitliche Finanzplanung in der Schweiz, kurz eingeordnet und mit Quelle. Für Beraterinnen und Berater von Privatkunden und KMU.</p><div class='start'><a class='btn' href='briefings/2027-01-02.html'>Neuestes Briefing lesen</a><span class='store'>Bald im App Store</span></div><h2 class='sec' id='app'>Ein Blick in die App</h2><div class='shots' role='region' aria-labelledby='app' tabindex='0'><figure><img src='app/start.webp' width='600' height='1304' loading='lazy' alt='Startbildschirm der App: Tagesbriefing um 06:00, Breaking News und Podcast.'><figcaption>Push am Morgen und wenn etwas Dringendes passiert.</figcaption></figure><figure><img src='app/meldungen.webp' width='600' height='1304' loading='lazy' alt='Zwei Meldungen zur AHV, je mit Einordnung und Frage für das Kundengespräch.'><figcaption>Jede Meldung mit Einordnung, Frage fürs Gespräch und Quelle.</figcaption></figure><figure><img src='app/podcast.webp' width='600' height='1304' loading='lazy' alt='Liste der Podcast-Folgen, die Folge von heute läuft.'><figcaption>Das Briefing als Podcast, auch unterwegs.</figcaption></figure></div><div class='card'><p class='k'>Zweck</p><h2>Worum es geht</h2>
+<p>Finanzminze fasst jeden Morgen Nachrichten zusammen,
+die für eine holistische und kundenzentrierte Finanzplanung relevant sein können. Dazu gehören die klassischen
+Finanzplanungsthemen, aber bewusst auch <b>indirekte Themen</b>: Ereignisse aus Familie, Gesundheit, Wohnen,
+Arbeit, Wirtschaft und Politik, die sich auf Vorsorge, Steuern oder Vermögen der Kunden auswirken.</p>
+<p>Ziel ist, dass Berater und Finanzplaner in wenigen Minuten einen <b>täglichen Überblick</b> erhalten und
+erkennen, welche Themen sie im nächsten Kundengespräch aufgreifen können. Um ca. 06:00 erscheint dazu eine
+<b>Pushnachricht</b> und ein <b>Podcast</b> von rund fünf Minuten. Jede Meldung wird kurz eingeordnet und
+verlinkt die Originalquelle.</p></div><h2 class='sec'>Aktuelle Briefings</h2><ul class='list'><li><a href='briefings/2027-01-02.html'><span class='d'>2. Januar 2027</span>AHV-Mindestrente steigt auf 1280 Franken, Impfungen in Apotheken werden vergütet</a></li><li><a href='briefings/2027-01-01.html'><span class='d'>1. Januar 2027</span>Neujahr 2027: Zürcher Neubewertung, US-Zölle und KI-Anlageplan im Fokus</a></li><li><a href='briefings/2026-12-31.html'><span class='d'>31. Dezember 2026</span>BVG-Mindestzins steigt 2027 auf 2 Prozent, Konjunktur verliert Schwung</a></li><li><a href='briefings/2026-12-30.html'><span class='d'>30. Dezember 2026</span>Prämien, Schwangerschaft, Gemeindesteuern: Was 2027 für Kunden zählt</a></li><li><a href='briefings/2026-12-29.html'><span class='d'>29. Dezember 2026</span>Erbrecht, Steuerabzüge und Immobilienmarkt: Was Kunden zum Jahresende bewegt</a></li><li><a href='briefings/2026-12-28.html'><span class='d'>28. Dezember 2026</span>Nullzins, Trump-Attacke und die Neuerungen 2027 für Haushalte</a></li><li><a href='briefings/2026-12-27.html'><span class='d'>27. Dezember 2026</span>Hypothekarzinsabzug fällt 2029, Prämien steigen 2027 um 5 Prozent</a></li></ul><p class='more'><a href='archiv.html'>Archiv: ältere Briefings ✦</a></p><h2 class='sec'>Themen</h2><div class='grid'>
+<div class='card'><p class='k'>Kernthemen</p><h2>Finanzplanung</h2><ul class='two'><li>Vorsorge</li><li>Steuern</li>
+<li>Vermögen &amp; Zinsen</li><li>Erb- &amp; Güterrecht</li><li>Nachfolge</li><li>KMU-Finanzen</li></ul></div>
+<div class='card'><p class='k'>Indirekte Themen</p><h2>Was darauf wirkt</h2><ul class='two'><li>Familie</li>
+<li>Gesundheit &amp; Pflege</li><li>Wohnen</li><li>Arbeit</li><li>Wirtschaft</li><li>Politik</li></ul></div></div><h2 class='sec' id='abonnieren'>Abonnieren</h2><div class='grid'><div class='card'><p class='k'>Push</p><h2>Push in der iOS-App</h2><p>Das Tagesbriefing um 06:00 und Breaking News kommen als Push über die eigene iPhone-App <b>Finanzminze</b>. Sie ist in Vorbereitung und wird gratis sein.</p></div><div class='card'><p class='k'>Podcast</p><h2>Podcast abonnieren</h2><ul><li><b>iPhone:</b> Apple Podcasts › Mediathek › «…» › «Sendung per URL folgen»</li><li><b>Android:</b> z.B. Pocket Casts oder AntennaPod › Podcast per Adresse hinzufügen</li></ul><code>https://finanzplanung.outoftheboxlab.ch/feed.xml</code></div></div></main><footer>Finanzminze ist eine Lösung von outoftheboxlab. Die Inhalte werden mit KI-Unterstützung aus öffentlichen Quellen zusammengefasst. Es wird keine Garantie für Richtigkeit und Vollständigkeit übernommen. Das Briefing ist keine Anlage-, Steuer- oder Rechtsberatung und ersetzt keine fachliche Prüfung.<nav aria-label='Rechtliches'><a href='hilfe.html'>Hilfe</a><a href='datenschutz.html'>Datenschutz</a><a href='https://outoftheboxlab.ch/impressum.html'>Impressum</a></nav><div class='flogo'><a class="otbl" href="https://outoftheboxlab.ch" title="outoftheboxlab.ch"><img src="icon/otbl_logo_horizontal_dark.svg" alt="outoftheboxlab" width="150"></a></div></footer></body></html>
