@@ -15,6 +15,10 @@ collect:
   max_age_hours: 36           # nur Artikel der letzten 36 Stunden
   max_items_for_llm: 60       # so viele Treffer gehen höchstens ans LLM
 
+breaking:
+  slots: [11, 15]             # Prüfungen um 11:00 und 15:00 Schweizer Zeit
+  max_age_hours: 6            # nur Artikel der letzten 6 Stunden
+
 llm:
   model: "claude-sonnet-5-5"
   effort: "low"               # low reicht fürs Zusammenfassen und spart Kosten

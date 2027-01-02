@@ -4,20 +4,23 @@ on:
   schedule:
     # GitHub startet geplante Läufe zur vollen Stunde oft verspätet oder gar nicht,
     # darum krumme Minuten und mehrere Versuche. Das Skript läuft nur einmal pro Tag
-    # und erst ab 06:00 Schweizer Zeit; spätere Versuche beenden sich sofort.
+    # und erst ab 05:30 Schweizer Zeit; spätere Versuche beenden sich sofort.
     # (UTC: 04:17 = 06:17 Sommerzeit, 05:17 = 06:17 Winterzeit)
     - cron: "17 4 * * *"
     - cron: "17 5 * * *"
     - cron: "47 5 * * *"
     - cron: "23 6 * * *"
     - cron: "23 7 * * *"
+    # Ersatz für die Breaking-Prüfungen um 11:00 und 15:00, falls der externe Auslöser ausfällt
+    - cron: "7 10 * * *"
+    - cron: "7 14 * * *"
   workflow_dispatch:
     inputs:
       mode:
-        description: "run = Briefing erstellen, check = nur Feeds prüfen"
+        description: "run = Briefing erstellen, breaking = auf Breaking News prüfen, check = nur Feeds prüfen"
         default: run
         type: choice
-        options: [run, check]
+        options: [run, breaking, check]
 
 permissions:
   contents: write
@@ -29,7 +32,7 @@ concurrency:
 jobs:
   briefing:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
@@ -55,15 +58,16 @@ jobs:
         if: github.event.inputs.mode != 'check'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           TTS_PROVIDER: ${{ vars.TTS_PROVIDER }}
           SITE_URL: https://finanzplanung.outoftheboxlab.ch
-          SCHEDULED: ${{ github.event_name == 'schedule' && '1' || '0' }}
+          MODE: ${{ github.event.inputs.mode }}
         run: |
           rm -rf site/.git
           mkdir -p site && cp assets/cover.png site/cover.png
-          python -m briefing.run --site site
+          # Geplante Läufe (ohne MODE) erledigen, was gerade fällig und noch offen ist.
+          if [ "$MODE" != breaking ]; then python -m briefing.run --site site; fi
+          if [ "$MODE" != run ]; then python -m briefing.run --site site --breaking; fi
 
       - name: Website veröffentlichen (gh-pages, ohne Verlauf)
         if: github.event.inputs.mode != 'check'
@@ -75,3 +79,10 @@ jobs:
           force_orphan: true
           cname: finanzplanung.outoftheboxlab.ch
           commit_message: "Briefing"
+
+      - name: Push senden (sobald die Seite online ist, Briefing nie vor 06:00)
+        if: github.event.inputs.mode != 'check'
+        env:
+          FCM_SERVICE_ACCOUNT: ${{ secrets.FCM_SERVICE_ACCOUNT }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python -m briefing.push

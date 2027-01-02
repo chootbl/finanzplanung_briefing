@@ -2,3 +2,7 @@ site/
 __pycache__/
 *.pyc
 .venv/
+outbox.json
+ios/Finanzplanung/GoogleService-Info.plist
+xcuserdata/
+.pytest_cache/

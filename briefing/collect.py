@@ -85,9 +85,9 @@ def fetch_feed(feed: dict):
     return parsed
 
 
-def collect(cfg: dict, seen: set[str]) -> list[Article]:
+def collect(cfg: dict, seen: set[str], max_age_hours: float | None = None) -> list[Article]:
     topics = cfg["topics"]
-    cutoff = datetime.now(timezone.utc) - timedelta(hours=cfg["collect"]["max_age_hours"])
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=max_age_hours or cfg["collect"]["max_age_hours"])
     found: dict[str, Article] = {}
     for feed in feed_list(cfg):
         try:

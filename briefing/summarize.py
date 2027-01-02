@@ -64,19 +64,18 @@ SCHEMA = {
 }
 
 
-def summarize(articles: list[dict], date_str: str, cfg: dict) -> dict:
+def ask(system: str, schema: dict, content: str, cfg: dict) -> dict:
+    """Fragt Claude und liefert die Antwort als JSON nach dem Schema."""
     client = anthropic.Anthropic()
-    payload = json.dumps(articles, ensure_ascii=False, indent=1)
     msg = client.beta.messages.create(
         model=cfg["llm"]["model"],
         max_tokens=16000,
         betas=["server-side-fallback-2026-07-01"],
         fallbacks="default",
         output_config={"effort": cfg["llm"].get("effort", "low"),
-                       "format": {"type": "json_schema", "schema": SCHEMA}},
-        system=SYSTEM,
-        messages=[{"role": "user", "content":
-                   f"Datum: {date_str}\n\nMeldungen der letzten 36 Stunden (JSON):\n{payload}"}],
+                       "format": {"type": "json_schema", "schema": schema}},
+        system=system,
+        messages=[{"role": "user", "content": content}],
     )
     if msg.stop_reason == "refusal":
         raise RuntimeError("Claude hat die Anfrage abgelehnt.")
@@ -85,3 +84,9 @@ def summarize(articles: list[dict], date_str: str, cfg: dict) -> dict:
     text = "".join(b.text for b in msg.content if b.type == "text")
     log.info("Claude: %s Input-, %s Output-Tokens", msg.usage.input_tokens, msg.usage.output_tokens)
     return json.loads(text)
+
+
+def summarize(articles: list[dict], date_str: str, cfg: dict) -> dict:
+    payload = json.dumps(articles, ensure_ascii=False, indent=1)
+    return ask(SYSTEM, SCHEMA,
+               f"Datum: {date_str}\n\nMeldungen der letzten 36 Stunden (JSON):\n{payload}", cfg)

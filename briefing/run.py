@@ -1,4 +1,4 @@
-"""Einstiegspunkt: python -m briefing.run [--site site] [--dry-run] [--check-feeds] [--force]"""
+"""Einstiegspunkt: python -m briefing.run [--site site] [--dry-run] [--check-feeds] [--force] [--breaking] [--rebuild]"""
 from __future__ import annotations
 
 import argparse
@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 
 import yaml
 
-from . import collect, notify, publish, summarize, tts
+from . import breaking, collect, outbox, publish, summarize, tts
 
 log = logging.getLogger("briefing")
 TZ = ZoneInfo("Europe/Zurich")
@@ -29,6 +29,11 @@ INTRO = ("Herzlich willkommen zum täglichen Briefing zur holistischen und kunde
 
 def datum_de(d: datetime) -> str:
     return f"{TAGE[d.weekday()]}, {d.day}. {MONATE[d.month - 1]} {d.year}"
+
+
+def push_time(now: datetime) -> str:
+    """Der Push geht nie vor 06:00 raus, auch wenn das Briefing früher fertig ist."""
+    return now.replace(hour=6, minute=0, second=0, microsecond=0).isoformat()
 
 
 def load_seen(site: Path) -> dict:
@@ -51,6 +56,8 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true", help="nur sammeln, kein LLM/TTS/Push")
     ap.add_argument("--check-feeds", action="store_true")
     ap.add_argument("--force", action="store_true", help="auch laufen, wenn heute schon erledigt")
+    ap.add_argument("--breaking", action="store_true", help="nur auf Breaking News prüfen (11:00 und 15:00)")
+    ap.add_argument("--rebuild", action="store_true", help="nur Website und App-Daten neu schreiben")
     ap.add_argument("--no-audio", action="store_true")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
@@ -67,12 +74,16 @@ def main() -> int:
     labels = {k: t["label"] for k, t in cfg["topics"].items()}
     base_url = os.environ.get("SITE_URL", "").rstrip("/")
     publish.rebuild_all(site, labels, cfg["podcast"], base_url)
+    if args.rebuild:
+        return 0
+    if args.breaking:
+        return breaking.check(site, cfg, now, base_url, force=args.force, dry_run=args.dry_run)
 
     if not args.force and (site / "briefings" / f"{today}.json").exists():
         log.info("Briefing für %s existiert bereits, nichts zu tun.", today)
         return 0
-    if os.environ.get("SCHEDULED") == "1" and now.hour < 6:
-        log.info("Geplanter Lauf vor 06:00 Schweizer Zeit (%s), übersprungen.", now.strftime("%H:%M"))
+    if not args.force and (now.hour, now.minute) < (5, 30):  # der Push wartet ab 05:30 bis 06:00
+        log.info("Lauf vor 05:30 Schweizer Zeit (%s), übersprungen.", now.strftime("%H:%M"))
         return 0
 
     seen = load_seen(site)
@@ -83,8 +94,9 @@ def main() -> int:
             print(f"- [{','.join(a.topics)}] {a.title} ({a.source})")
         return 0
     if not articles:
-        notify.push("Finanz-Briefing", "Heute keine neuen Meldungen zu deinen Themen.",
-                    os.environ.get("SITE_URL", "https://ntfy.sh"), None)
+        outbox.add({"type": "briefing", "title": "Tagesbriefing",
+                    "message": "Heute gibt es keine neuen Meldungen zu Ihren Themen.",
+                    "url": base_url or "https://ntfy.sh", "not_before": push_time(now)})
         return 0
 
     data = summarize.summarize([a.to_dict() for a in articles], datum_de(now), cfg)
@@ -111,8 +123,10 @@ def main() -> int:
         seen[a.key()] = today
     save_seen(site, seen, today)
 
-    notify.push(data["headline"], data["push_text"], f"{base_url}/{page}",
-                f"{base_url}/{audio_rel}" if audio_rel else None)
+    publish.write_api(site, base_url)
+    outbox.add({"type": "briefing", "id": today, "title": data["headline"], "message": data["push_text"],
+                "url": f"{base_url}/{page}", "audio": f"{base_url}/{audio_rel}" if audio_rel else None,
+                "wait_for_url": True, "not_before": push_time(now)})
     log.info("Fertig: %s/%s", base_url, page)
     return 0
 

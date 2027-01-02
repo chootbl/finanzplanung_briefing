@@ -1,0 +1,103 @@
+name: Tests
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt pytest
+      - run: python -m pytest -q tests
+
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      GERAET: iPhone 17
+      SCHLAGZEILE: "Testmeldung: SNB senkt den Leitzins überraschend auf 0 Prozent"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: site
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Echte Website mit einer erfundenen Breaking News lokal ausliefern
+        run: |
+          pip install -q -r requirements.txt
+          python - <<'PY'
+          import os
+          from datetime import datetime
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+          from briefing import publish
+          tag = datetime.now(ZoneInfo("Europe/Zurich")).strftime("%Y-%m-%d")
+          publish.write_breaking(Path("site"), "test", {
+              "date": tag, "time": "11:02", "headline": os.environ["SCHLAGZEILE"], "push_text": "Nur ein Test.",
+              "topic": "Zinsen", "title": "SNB senkt den Leitzins",
+              "summary": "Erfundene Meldung für den automatischen Test der App.", "target_group": "beide",
+              "why_it_matters": "Frage: Welche Hypotheken laufen in den nächsten Monaten aus?",
+              "url": "https://example.com/", "source": "Test"})
+          PY
+          SITE_URL=http://localhost:8000 python -m briefing.run --site site --rebuild
+          npx --yes http-server site -p 8000 -s &
+          jq -n --arg t "Breaking: $SCHLAGZEILE" '{aps: {alert: {title: $t, body: "Nur ein Test."}}, type: "breaking", id: "test"}' > push.json
+
+      - name: App bauen
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing -project ios/Finanzplanung.xcodeproj -scheme Finanzplanung \
+            -destination "platform=iOS Simulator,name=$GERAET" -derivedDataPath build 2>&1 \
+            | tee build.log | grep -E "(error|warning): |BUILD|TEST BUILD" | grep -v SourcePackages
+
+      - name: App testen
+        run: |
+          set -o pipefail
+          ID=$(xcrun simctl list devices available -j | jq -r --arg n "$GERAET" '[.devices[][] | select(.name == $n)][-1].udid')
+          xcrun simctl bootstatus "$ID" -b > /dev/null
+          testen() {
+            xcodebuild test-without-building -project ios/Finanzplanung.xcodeproj -scheme Finanzplanung \
+              -destination "id=$ID" -derivedDataPath build -resultBundlePath "$1.xcresult" "${@:2}" 2>&1 \
+              | grep -E "error: |Test Case|TEST|Fatal|crash"
+          }
+          RC=0
+          testen ablauf -skip-testing:FinanzplanungUITests/AblaufTests/testPushErlaubenUndAntippen || RC=1
+          xcrun simctl uninstall "$ID" ch.outoftheboxlab.finanzplanung
+          (while sleep 5; do xcrun simctl push "$ID" ch.outoftheboxlab.finanzplanung push.json > /dev/null 2>&1; done) &
+          SENDER=$!
+          testen push -only-testing:FinanzplanungUITests/AblaufTests/testPushErlaubenUndAntippen || RC=1
+          kill $SENDER
+          exit $RC
+
+      - name: Bilder der App sichern
+        if: always()
+        run: |
+          for r in ablauf push; do [ -d $r.xcresult ] && xcrun xcresulttool export attachments --path $r.xcresult --output-path bilder/$r; done
+          ls -R bilder
+      - name: TEMP
+        if: always()
+        run: |
+          for m in bilder/*/manifest.json; do jq -r '.[].attachments[] | "\(.exportedFileName) \(.suggestedHumanReadableName)"' $m | while read f n; do
+            sips -Z 1100 -s format jpeg -s formatOptions 45 $(dirname $m)/$f --out t.jpg > /dev/null 2>&1 || continue; echo "IMG $n $(base64 -i t.jpg | tr -d '\n')"; done; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bilder
+          path: bilder

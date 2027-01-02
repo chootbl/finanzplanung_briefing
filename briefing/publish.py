@@ -149,6 +149,56 @@ def write_briefing(site: Path, date: str, data: dict, labels: dict, audio_rel: s
     return rel
 
 
+def write_breaking(site: Path, key: str, item: dict) -> str:
+    """Schreibt eine Breaking-News-Meldung als Seite und als JSON (für die App)."""
+    e = html.escape
+    grp = item["target_group"]
+    body = (f"<p class='back'><a href='../index.html'>← Alle Briefings</a></p>"
+            f"<p class='eyebrow'>Breaking News · {e(datum(item['date']))}, {e(item['time'])}</p>"
+            f"<h1>{e(item['headline'])}</h1><section class='card'>"
+            f"<p class='eyebrow'>{e(item['topic'])}</p><h2>{e(item['title'])}</h2>"
+            f"<p class='meta'>Für {e(GRUPPEN.get(grp, grp))} · {e(item['source'])}</p>"
+            f"<p>{e(item['summary'])}</p><p class='why'>{e(item['why_it_matters'])}</p>"
+            f"<p><a href='{e(item['url'])}'>Zum Artikel ✦</a></p></section>")
+    (site / "breaking").mkdir(parents=True, exist_ok=True)
+    rel = f"breaking/{key}.html"
+    (site / rel).write_text(_page(item["headline"], body, "../"), encoding="utf-8")
+    (site / "breaking" / f"{key}.json").write_text(json.dumps(item, ensure_ascii=False, indent=1), encoding="utf-8")
+    return rel
+
+
+def mp3_seconds(path: Path) -> int | None:
+    """Länge eines MP3 mit fester Bitrate, aus dem ersten Frame-Header geschätzt."""
+    raten = {3: (0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320),   # MPEG 1
+             2: (0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160)}       # MPEG 2
+    head = path.open("rb").read(8192)
+    for i in range(len(head) - 3):
+        version, layer, rate = (head[i + 1] >> 3) & 3, (head[i + 1] >> 1) & 3, head[i + 2] >> 4
+        if head[i] == 0xFF and head[i + 1] >> 5 == 7 and version in raten and layer == 1 and 0 < rate < 15:
+            return round(path.stat().st_size * 8 / (raten[version][rate] * 1000))
+    return None
+
+
+def write_api(site: Path, base_url: str) -> None:
+    """Schreibt api/v1/index.json: das Inhaltsverzeichnis für die iOS-App.
+
+    Ein ganzes Briefing holt die App unter briefings/<Datum>.json."""
+    briefings = []
+    for js in sorted((site / "briefings").glob("*.json"), reverse=True):
+        data = json.loads(js.read_text(encoding="utf-8"))
+        mp3 = site / "episodes" / f"{js.stem}.mp3"
+        audio = ({"url": f"{base_url}/episodes/{js.stem}.mp3", "seconds": mp3_seconds(mp3)}
+                 if mp3.exists() else None)
+        briefings.append({"date": js.stem, "headline": data["headline"],
+                          "push_text": data["push_text"], "audio": audio})
+    breaking = [json.loads(js.read_text(encoding="utf-8")) | {"id": js.stem}
+                for js in sorted((site / "breaking").glob("*.json"), reverse=True)][:30]
+    out = site / "api" / "v1"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "index.json").write_text(json.dumps({"briefings": briefings, "breaking": breaking},
+                                               ensure_ascii=False), encoding="utf-8")
+
+
 def prune(site: Path, keep: int) -> None:
     eps = sorted((site / "episodes").glob("*.mp3"))
     for old in eps[:-keep] if keep else []:
@@ -232,6 +282,9 @@ def rebuild_all(site: Path, labels: dict, pc: dict, base_url: str) -> None:
         data = json.loads(js.read_text(encoding="utf-8"))
         audio = f"episodes/{js.stem}.mp3"
         write_briefing(site, js.stem, data, labels, audio if (site / audio).exists() else None)
+    for js in sorted((site / "breaking").glob("*.json")):
+        write_breaking(site, js.stem, json.loads(js.read_text(encoding="utf-8")))
     write_index(site, pc, base_url)
+    write_api(site, base_url)
     if base_url:
         write_feed(site, base_url, pc)
