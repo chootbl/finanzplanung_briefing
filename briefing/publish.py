@@ -17,61 +17,72 @@ def datum(iso: str) -> str:
     y, m, d = (int(x) for x in iso.split("-"))
     return f"{d}. {MONATE[m - 1]} {y}"
 
-FONTS = Path(__file__).resolve().parent.parent / "assets" / "fonts"
+ICONS = Path(__file__).resolve().parent.parent / "assets" / "icon"
 
-# Design: outoftheboxlab (dunkles Thema, Outfit + Bitter, Akzent Moos, ✦ als Funke)
-CSS = """@font-face{font-family:'Outfit';src:url({FONTDIR}Outfit-Regular.ttf);font-weight:400}
-@font-face{font-family:'Outfit';src:url({FONTDIR}Outfit-SemiBold.ttf);font-weight:600}
-@font-face{font-family:'Outfit';src:url({FONTDIR}Outfit-Bold.ttf);font-weight:700}
-@font-face{font-family:'Bitter';src:url({FONTDIR}Bitter-Regular.ttf);font-weight:400}
-:root{color-scheme:dark;--bg:#1C1D1F;--surface:#272829;--line:#3B3C3E;--line2:#4A4B4D;
---salbei:#C2C4B5;--moos:#9FA582;--creme:#E1E5CD;--muted:#8A8C86}
+# Design: outoftheboxlab (dunkel, Mint, Systemschrift, ✦ als Funke)
+CSS = """:root{color-scheme:dark;--bg:#14171a;--surface:#1f2f2e;--line:#2b3134;--strong:#294342;
+--text:#a3adaa;--accent:#7fc9c2;--on-accent:#10201f;--head:#eef1f0;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 *{box-sizing:border-box}html{background:var(--bg)}
-body{margin:0 auto;max-width:760px;padding:0 1.25rem 3rem;background:var(--bg);color:var(--salbei);
-font:400 1.02rem/1.6 'Bitter',Georgia,serif}
-.strip{display:flex;gap:6px;height:10px;margin:0 0 2.2rem}.strip i{flex:1;border-radius:0 0 4px 4px}
-.strip i:nth-child(1){background:var(--moos)}.strip i:nth-child(2){background:var(--line2)}
-.strip i:nth-child(3){background:var(--salbei)}.strip i:nth-child(4){background:var(--creme)}
-.eyebrow,.meta{font-family:'Outfit',system-ui,sans-serif}
-.eyebrow{color:var(--moos);text-transform:uppercase;letter-spacing:.28em;font-size:.72rem;font-weight:600;margin:0 0 .6rem}
-h1,h2{font-family:'Outfit',system-ui,sans-serif;color:var(--creme);font-weight:700;line-height:1.2}
+body{margin:0 auto;max-width:760px;padding:0 1.25rem 3rem;background:var(--bg);color:var(--text);
+font:400 1.02rem/1.6 var(--sans)}
+.eyebrow,.meta{font-family:var(--sans)}
+.eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;font-weight:600;margin:0 0 .6rem}
+h1,h2{font-family:var(--sans);color:var(--head);font-weight:600;line-height:1.2}
 h1{font-size:2.1rem;margin:0 0 .5rem}h2{font-size:1.2rem;margin:0 0 .35rem}
-.lead{color:var(--creme);font-size:1.1rem;margin:.2rem 0 .4rem}
-.meta{color:var(--muted);font-size:.85rem;margin:.2rem 0 .8rem}
-.card{background:var(--surface);border-radius:10px;padding:1.2rem 1.35rem;margin:1rem 0}
+.lead{color:var(--head);font-size:1.1rem;margin:.2rem 0 .4rem}
+.meta{color:var(--text);font-size:.85rem;margin:.2rem 0 .8rem}
+.card{background:var(--surface);border-radius:6.5px;padding:1.2rem 1.35rem;margin:1rem 0}
 .card p{margin:.45rem 0}
-.why{border-left:3px solid var(--moos);padding:.15rem 0 .15rem .8rem;color:var(--creme)}
-.why::before{content:'✦ ';color:var(--moos)}
-a{color:var(--moos);text-decoration:none;font-family:'Outfit',system-ui,sans-serif;font-weight:600}
-a:hover{color:var(--creme)}
+.why{border-left:3px solid var(--accent);padding:.15rem 0 .15rem .8rem;color:var(--head)}
+.why::before{content:'✦ ';color:var(--accent)}
+a{color:var(--accent);text-decoration:none;font-family:var(--sans);font-weight:600}
+a:hover{color:var(--head)}
 .back{font-size:.85rem}
 audio{width:100%;margin:1rem 0 .5rem;border-radius:999px}
-code{font:.85rem/1.4 ui-monospace,Menlo,monospace;background:var(--creme);color:var(--bg);
+code{font:.85rem/1.4 ui-monospace,Menlo,monospace;background:var(--bg);color:var(--head);
 padding:.35rem .55rem;border-radius:6px;word-break:break-all;display:inline-block}
 .list{list-style:none;padding:0;margin:0}.list li{margin:0}
-.list a{display:block;background:var(--surface);border-radius:10px;padding:.85rem 1.1rem;margin:.55rem 0;
-color:var(--creme);font-weight:400}.list a:hover{background:var(--line)}
-.list .d{display:block;color:var(--moos);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+.list a{display:block;background:var(--surface);border-radius:6.5px;padding:.85rem 1.1rem;margin:.55rem 0;
+color:var(--head);font-weight:400}.list a:hover{background:var(--strong)}
+.list .d{display:block;color:var(--accent);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.grid .card{margin:0}
-.k{color:var(--moos);font:600 .72rem/1 'Outfit',system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0 0 .6rem}
+.k{color:var(--accent);font:600 .72rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;margin:0 0 .6rem}
 .card ul{list-style:none;padding:0;margin:.4rem 0}.card li{margin:.3rem 0;padding-left:1.3em;text-indent:-1.3em}
-.card li::before{content:'✦';color:var(--moos);display:inline-block;width:1.3em;text-indent:0}
+.card li::before{content:'✦';color:var(--accent);display:inline-block;width:1.3em;text-indent:0}
 .card ul.two{columns:2 9.5rem;column-gap:1rem}.card ul.two li{break-inside:avoid;margin:0 0 .45rem}
-b{color:var(--creme);font-weight:400}
+b{color:var(--head);font-weight:600}
 .more{margin:.9rem 0 0 .2rem}
-.top{margin:-1rem 0 1.6rem}.otbl{display:inline-block;line-height:0}.otbl img{height:auto}.flogo{margin-top:1.2rem}
+.top{display:flex;flex-wrap:wrap;gap:.2rem 1.5rem;align-items:center;justify-content:space-between;padding:1rem 0;margin:0 0 2rem;border-bottom:1px solid var(--line)}
+.top nav,footer nav{display:flex;flex-wrap:wrap;gap:0 1.3rem}.top nav a,footer nav a{padding:.6rem 0;color:var(--head)}
+.top nav a:hover,footer nav a:hover,.top nav [aria-current]{color:var(--accent)}
+.start{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.5rem 0 2.2rem}
+.btn,.store{display:inline-flex;align-items:center;min-height:48px;padding:0 1.25rem;border:1px solid var(--accent);border-radius:6.5px;font-weight:600}
+.btn,a.store{background:var(--accent);color:var(--on-accent)}.btn:hover,a.store:hover{background:var(--head);color:var(--on-accent)}
+span.store{border-style:dashed;color:var(--head)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.otbl{display:inline-block;line-height:0}.otbl img{height:auto}.flogo{margin-top:1.2rem}
 .brand{display:flex;align-items:center;gap:.9rem}.brand img{width:3.1rem;height:3.1rem;flex:none}h2.sec{margin:2.4rem 0 .2rem}
-footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);
-font:.8rem/1.5 'Outfit',system-ui,sans-serif;clear:both}footer b{color:var(--salbei);font-weight:600}
-@media(max-width:560px){h1{font-size:1.7rem}.grid{grid-template-columns:1fr}}"""
+footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--text);
+font:.8rem/1.5 var(--sans);clear:both}footer nav{margin-top:.6rem}
+@media(max-width:560px){h1{font-size:1.7rem}h1.brand{flex-wrap:wrap;gap:.6rem;font-size:1.6rem;overflow-wrap:anywhere}.grid{grid-template-columns:1fr}}"""
 
-FOOTER = ("<footer>Privates Projekt im Prototyp-Stadium. Die Inhalte werden mit KI-Unterstützung aus "
-          "öffentlichen Quellen zusammengefasst. Es wird keine Garantie für Richtigkeit und Vollständigkeit "
-          "übernommen. Das Briefing ist keine Anlage-, Steuer- oder Rechtsberatung und ersetzt keine fachliche "
-          "Prüfung. <b>by Chris ✦</b><div class='flogo'>{LOGO}</div></footer>")
+FOOTER = ("<footer>Das Finanzplanungsbriefing ist eine Lösung von outoftheboxlab. Die Inhalte werden mit "
+          "KI-Unterstützung aus öffentlichen Quellen zusammengefasst. Es wird keine Garantie für Richtigkeit und "
+          "Vollständigkeit übernommen. Das Briefing ist keine Anlage-, Steuer- oder Rechtsberatung und ersetzt "
+          "keine fachliche Prüfung.<nav aria-label='Rechtliches'><a href='{ROOT}hilfe.html'>Hilfe</a>"
+          "<a href='{ROOT}datenschutz.html'>Datenschutz</a>"
+          "<a href='https://outoftheboxlab.ch/impressum.html'>Impressum</a></nav>"
+          "<div class='flogo'>{LOGO}</div></footer>")
+
+MAIL = "<a href='mailto:chris@outoftheboxlab.ch'>chris@outoftheboxlab.ch</a>"
+
+# Sobald die App im App Store ist:
+# STORE = "<a class='store' href='https://apps.apple.com/…'>Im App Store laden</a>"
+STORE = "<span class='store'>Bald im App Store</span>"
 
 ZWECK = """<div class='card'><p class='k'>Zweck</p><h2>Worum es geht</h2>
-<p>Das Tagesbriefing ist ein privates Projekt im Prototyp-Stadium. Es fasst jeden Morgen Nachrichten zusammen,
+<p>Das Finanzplanungsbriefing fasst jeden Morgen Nachrichten zusammen,
 die für eine holistische und kundenzentrierte Finanzplanung relevant sein können. Dazu gehören die klassischen
 Finanzplanungsthemen, aber bewusst auch <b>indirekte Themen</b>: Ereignisse aus Familie, Gesundheit, Wohnen,
 Arbeit, Wirtschaft und Politik, die sich auf Vorsorge, Steuern oder Vermögen der Kunden auswirken.</p>
@@ -88,7 +99,7 @@ THEMEN = """<h2 class='sec'>Themen</h2><div class='grid'>
 
 
 def _abo(feed: str) -> str:
-    return ("<h2 class='sec'>Abonnieren</h2><div class='grid'>"
+    return ("<h2 class='sec' id='abonnieren'>Abonnieren</h2><div class='grid'>"
             "<div class='card'><p class='k'>Push</p><h2>Push in der iOS-App</h2>"
             "<p>Das Tagesbriefing um 06:00 und Breaking News kommen als Push über die eigene "
             "iPhone-App <b>Finanzplanung</b>. Sie ist in Vorbereitung und wird gratis sein.</p></div>"
@@ -98,17 +109,19 @@ def _abo(feed: str) -> str:
             f"<code>{html.escape(feed)}</code></div></div>")
 
 
-def _page(title: str, body: str, root: str = "") -> str:
-    css = CSS.replace("{FONTDIR}", root + "fonts/")
+def _page(title: str, body: str, root: str = "", current: str = "") -> str:
+    nav = "".join(f'<a href="{root}{f}"{" aria-current=page" if f == current else ""}>{n}</a>'
+                  for f, n in (("index.html", "Briefing"), ("hilfe.html", "Hilfe"), ("datenschutz.html", "Datenschutz")))
     return (f'<!DOCTYPE html><html lang="de-CH"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1">'
-            f'<meta name="theme-color" content="#1C1D1F">'
+            f'<meta name="theme-color" content="#14171a">'
             f'<link rel="icon" type="image/svg+xml" href="{root}icon/icon.svg">'
             f'<link rel="icon" type="image/png" sizes="32x32" href="{root}icon/favicon-32.png">'
             f'<link rel="apple-touch-icon" href="{root}icon/apple-touch-icon.png">'
-            f'<title>{html.escape(title)}</title><style>{css}</style></head>'
-            f'<body><div class="strip"><i></i><i></i><i></i><i></i></div>'
-            f'<header class="top">{_logo(root, 170)}</header>{body}{FOOTER.replace("{LOGO}", _logo(root, 150))}</body></html>')
+            f'<title>{html.escape(title)}</title><style>{CSS}</style></head>'
+            f'<body>'
+            f'<header class="top">{_logo(root, 170)}<nav aria-label="Hauptnavigation">{nav}</nav></header>'
+            f'<main>{body}</main>{FOOTER.replace("{LOGO}", _logo(root, 150)).replace("{ROOT}", root)}</body></html>')
 
 
 def _logo(root: str, width: int) -> str:
@@ -116,13 +129,12 @@ def _logo(root: str, width: int) -> str:
             f'<img src="{root}icon/otbl_logo_horizontal_dark.svg" alt="outoftheboxlab" width="{width}"></a>')
 
 
-def copy_fonts(site: Path) -> None:
-    """Kopiert Schriften und Icons aus assets/ in die Website."""
-    for src, dst in ((FONTS, "fonts"), (FONTS.parent / "icon", "icon")):
-        (site / dst).mkdir(parents=True, exist_ok=True)
-        for f in src.iterdir():
-            if f.is_file():
-                (site / dst / f.name).write_bytes(f.read_bytes())
+def copy_icons(site: Path) -> None:
+    """Kopiert die Icons aus assets/ in die Website."""
+    (site / "icon").mkdir(parents=True, exist_ok=True)
+    for f in ICONS.iterdir():
+        if f.is_file():
+            (site / "icon" / f.name).write_bytes(f.read_bytes())
 
 
 def write_briefing(site: Path, date: str, data: dict, labels: dict, audio_rel: str | None) -> str:
@@ -251,23 +263,76 @@ def _row(js: Path) -> str:
             f"{html.escape(data['headline'])}</a></li>")
 
 
+HILFE = f"""<p class='eyebrow'>Finanzplanungsbriefing</p><h1>Hilfe</h1>
+<p>Finden Sie hier keine Antwort, schreiben Sie an {MAIL}.</p>
+<div class='card'><h2>Wann erscheint das Briefing?</h2><p>Jeden Morgen ab etwa 06:00. Manchmal startet die
+Erstellung verspätet, dann folgt das Briefing im Lauf des Morgens. Gibt es keine neuen Meldungen zu den Themen, entfällt es.</p></div>
+<div class='card'><h2>Wie erhalte ich die Pushnachricht?</h2><p>Über die iPhone-App Finanzplanung. Sie ist in
+Vorbereitung und wird gratis sein. Beim ersten Start tippen Sie auf «Push einschalten».</p></div>
+<div class='card'><h2>Wann kommen Breaking News?</h2><p>Um 11:00 und 15:00 wird geprüft, ob etwas Dringendes passiert ist.
+Nur dann erhalten Sie eine zusätzliche Pushnachricht.</p></div>
+<div class='card'><h2>Es kommt keine Pushnachricht an.</h2><p>Prüfen Sie in der App unter Einstellungen, ob Push
+eingeschaltet ist. Das Briefing finden Sie in jedem Fall auf der <a href='index.html'>Startseite</a>.</p></div>
+<div class='card'><h2>Wie abonniere ich den Podcast?</h2><p>Kopieren Sie die Adresse unter
+<a href='index.html#abonnieren'>Abonnieren</a>. In Apple Podcasts wählen Sie Mediathek › «…» › «Sendung per URL folgen».
+Auf Android geht es zum Beispiel mit Pocket Casts oder AntennaPod.</p></div>
+<div class='card'><h2>Warum fehlen ältere Folgen?</h2><p>Der Podcast enthält die neuesten Folgen. Ältere Briefings
+können Sie im Archiv weiterhin lesen.</p></div>
+<div class='card'><h2>Woher stammen die Inhalte?</h2><p>Aus öffentlichen Schweizer Medien und von Behörden. Eine KI
+wählt die Meldungen aus und fasst sie zusammen. Dabei sind Fehler möglich. Prüfen Sie wichtige Angaben in der
+verlinkten Quelle, bevor Sie sie im Kundengespräch verwenden.</p></div>
+<div class='card'><h2>Sie haben einen Fehler gefunden?</h2><p>Schreiben Sie an {MAIL} und nennen Sie Datum und Titel der Meldung.</p></div>"""
+
+DATENSCHUTZ = f"""<p class='eyebrow'>Finanzplanungsbriefing</p><h1>Datenschutz</h1>
+<p class='meta'>Stand: 2. Januar 2027. Gilt für finanzplanung.outoftheboxlab.ch, den Podcast und die iPhone-App.</p>
+<div class='card'><h2>Kurz gesagt</h2><p>Sie lesen und hören das Briefing ohne Konto. Die Website setzt keine Cookies
+und verwendet keine Analyse- oder Werbedienste.</p></div>
+<h2 class='sec'>Wer verantwortlich ist</h2><p>outoftheboxlab<br>{MAIL}</p>
+<h2 class='sec'>Besuch der Website und Podcast</h2><p>Website und Podcast liegen bei GitHub Pages, einem Dienst der
+GitHub, Inc. in den USA. Beim Aufruf einer Seite oder einer Podcast-Folge verarbeitet GitHub technische Angaben, darunter
+Ihre IP-Adresse, um den Dienst sicher zu betreiben. Dabei können Daten in die USA gelangen. Es gilt die
+<a href='https://docs.github.com/site-policy/privacy-policies/github-privacy-statement'>Datenschutzerklärung von GitHub</a>.
+Nutzen Sie eine Podcast-App, gelten zusätzlich deren Bestimmungen.</p>
+<h2 class='sec'>iPhone-App und Pushnachricht</h2><p>Die App lädt Briefings und Podcast von dieser Website, ein Konto
+braucht es nicht. Die Pushnachricht ist freiwillig und läuft über Firebase Cloud Messaging von Google und den
+Mitteilungsdienst von Apple. Dafür verarbeitet Google eine Kennung der App-Installation und die abonnierten Themen
+(Tagesbriefing, Breaking News). Wir sehen nicht, wer ein Thema abonniert hat. Es gelten die
+<a href='https://firebase.google.com/support/privacy'>Datenschutzhinweise von Firebase</a>.</p>
+<h2 class='sec'>Wenn Sie uns schreiben</h2><p>Schreiben Sie uns eine E-Mail, verwenden wir Ihre Angaben nur, um Ihnen zu antworten.</p>
+<h2 class='sec'>Einsatz von KI</h2><p>Die KI verarbeitet für das Briefing nur öffentlich zugängliche Meldungen, keine
+Angaben über Leserinnen und Leser.</p>
+<h2 class='sec'>Links zu Quellen</h2><p>Öffnen Sie einen verlinkten Artikel, gilt die Datenschutzerklärung der jeweiligen Website.</p>
+<h2 class='sec'>Ihre Rechte</h2><p>Sie können Auskunft über Ihre Daten verlangen sowie deren Berichtigung oder Löschung.
+Eine formlose E-Mail an {MAIL} genügt.</p>"""
+
+
+def write_info(site: Path) -> None:
+    """Hilfe und Datenschutz. Ändert sich der Umgang mit Daten, muss DATENSCHUTZ mit."""
+    for name, titel, text in (("hilfe.html", "Hilfe", HILFE), ("datenschutz.html", "Datenschutz", DATENSCHUTZ)):
+        (site / name).write_text(_page(f"{titel} – Finanzplanungsbriefing", text, current=name), encoding="utf-8")
+
+
 def write_index(site: Path, pc: dict, base_url: str) -> None:
-    copy_fonts(site)
+    copy_icons(site)
+    write_info(site)
     alle = sorted((site / "briefings").glob("*.json"), reverse=True)
     neu, alt = alle[:NEUESTE], alle[NEUESTE:]
     archiv_link = ("<p class='more'><a href='archiv.html'>Archiv: ältere Briefings ✦</a></p>" if alt else "")
+    lesen = f"<a class='btn' href='briefings/{neu[0].stem}.html'>Neuestes Briefing lesen</a>" if neu else ""
     body = ("<p class='eyebrow'>Vorsorge · Steuern · Nachfolge · Vermögen</p>"
-            "<h1 class='brand'><img src='icon/icon.svg' alt=''>Tagesbriefing</h1>"
-            "<p class='lead'>Themen, die für eine holistische und kundenzentrierte Finanzplanung relevant sind.</p>"
-            "<p class='meta'>Für Berater und Finanzplaner von Privatkunden oder KMU-Inhabern</p>"
+            "<h1 class='brand'><img src='icon/icon.svg' alt=''>Finanzplanungsbriefing</h1>"
+            "<p class='lead'>In fünf Minuten wissen, was Ihre Kundschaft heute beschäftigt.</p>"
+            "<p>Jeden Morgen die wichtigsten Meldungen für eine ganzheitliche Finanzplanung in der Schweiz, kurz "
+            "eingeordnet und mit Quelle. Für Beraterinnen und Berater von Privatkunden und KMU.</p>"
+            f"<div class='start'>{lesen}{STORE}</div>"
             + ZWECK
             + "<h2 class='sec'>Aktuelle Briefings</h2>"
             + f"<ul class='list'>{''.join(_row(js) for js in neu)}</ul>" + archiv_link
             + THEMEN + _abo(f"{base_url}/feed.xml"))
-    (site / "index.html").write_text(_page(pc["title"], body), encoding="utf-8")
+    (site / "index.html").write_text(_page("Finanzplanungsbriefing – outoftheboxlab", body, current="index.html"), encoding="utf-8")
 
     archiv = ("<p class='back'><a href='index.html'>← Zur Startseite</a></p>"
-              "<p class='eyebrow'>Tagesbriefing</p><h1>Archiv</h1>"
+              "<p class='eyebrow'>Finanzplanungsbriefing</p><h1>Archiv</h1>"
               + (f"<ul class='list'>{''.join(_row(js) for js in alt)}</ul>" if alt
                  else "<p>Noch keine älteren Briefings.</p>"))
     (site / "archiv.html").write_text(_page("Archiv – " + pc["title"], archiv), encoding="utf-8")
