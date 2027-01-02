@@ -1,5 +1,7 @@
 """Sendet die vorgemerkten Pushnachrichten: python -m briefing.push
 
+--check prüft nur den Zugang zu Firebase, --test schickt eine Testnachricht an alle mit Tagesbriefing.
+
 Läuft nach dem Veröffentlichen, damit ein Tipp auf die Nachricht nie ins Leere führt."""
 from __future__ import annotations
 
@@ -13,6 +15,7 @@ import requests
 from . import notify, outbox
 
 log = logging.getLogger("push")
+TEST = {"type": "briefing", "title": "Finanzminze", "message": "Testnachricht: Push funktioniert."}
 
 
 def wait_for_url(url: str, timeout: int = 300) -> None:
@@ -38,6 +41,9 @@ def wait_until(iso: str) -> None:
 
 def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+    if "--check" in sys.argv or "--test" in sys.argv:
+        notify.app(TEST, nur_pruefen="--check" in sys.argv)
+        return 0
     failed = False
     for msg in outbox.load():
         if msg.get("wait_for_url"):

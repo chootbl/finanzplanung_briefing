@@ -17,10 +17,10 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "run = Briefing erstellen, breaking = auf Breaking News prüfen, check = nur Feeds prüfen"
+        description: "run = Briefing erstellen, breaking = auf Breaking News prüfen, check = nur Feeds und Push-Zugang prüfen, pushtest = Testnachricht an alle App-Nutzer"
         default: run
         type: choice
-        options: [run, breaking, check]
+        options: [run, breaking, check, pushtest]
 
 permissions:
   contents: write
@@ -54,8 +54,15 @@ jobs:
         if: github.event.inputs.mode == 'check'
         run: python -m briefing.run --check-feeds
 
+      - name: Push prüfen oder testen
+        if: always() && contains(fromJSON('["check", "pushtest"]'), github.event.inputs.mode)
+        env:
+          FCM_SERVICE_ACCOUNT: ${{ secrets.FCM_SERVICE_ACCOUNT }}
+          MODE: ${{ github.event.inputs.mode }}
+        run: python -m briefing.push "$([ "$MODE" = check ] && echo --check || echo --test)"
+
       - name: Briefing erstellen
-        if: github.event.inputs.mode != 'check'
+        if: github.event.inputs.mode != 'check' && github.event.inputs.mode != 'pushtest'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -70,7 +77,7 @@ jobs:
           if [ "$MODE" != run ]; then python -m briefing.run --site site --breaking; fi
 
       - name: Website veröffentlichen (gh-pages, ohne Verlauf)
-        if: github.event.inputs.mode != 'check'
+        if: github.event.inputs.mode != 'check' && github.event.inputs.mode != 'pushtest'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -81,7 +88,7 @@ jobs:
           commit_message: "Briefing"
 
       - name: Push senden (sobald die Seite online ist, Briefing nie vor 06:00)
-        if: github.event.inputs.mode != 'check'
+        if: github.event.inputs.mode != 'check' && github.event.inputs.mode != 'pushtest'
         env:
           FCM_SERVICE_ACCOUNT: ${{ secrets.FCM_SERVICE_ACCOUNT }}
         run: python -m briefing.push
