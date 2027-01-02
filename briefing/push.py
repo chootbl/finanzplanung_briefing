@@ -44,12 +44,11 @@ def main() -> int:
             wait_for_url(msg["url"])
         if msg.get("not_before"):
             wait_until(msg["not_before"])
-        for send in (notify.app, notify.ntfy):
-            try:
-                send(msg)
-            except Exception as e:  # fällt ein Weg aus, soll der andere trotzdem senden
-                log.error("Push über %s fehlgeschlagen: %s", send.__name__, e)
-                failed = True
+        try:
+            notify.app(msg)
+        except Exception as e:  # eine fehlgeschlagene Nachricht soll die nächste nicht aufhalten
+            log.error("Push fehlgeschlagen: %s", e)
+            failed = True
     return 1 if failed else 0
 
 

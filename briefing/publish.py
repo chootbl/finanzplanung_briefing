@@ -100,11 +100,9 @@ THEMEN = """<h2 class='sec'>Themen</h2><div class='grid'>
 
 def _abo(feed: str) -> str:
     return ("<h2 class='sec' id='abonnieren'>Abonnieren</h2><div class='grid'>"
-            "<div class='card'><p class='k'>Push</p><h2>Pushnachricht abonnieren</h2><ul>"
-            "<li>Gratis-App <b>ntfy</b> aus dem App Store oder Google Play installieren</li>"
-            "<li>In der App auf «+» tippen</li>"
-            "<li>Den Themennamen eingeben und «Subscribe» tippen</li></ul>"
-            "<p>Der Themenname wird nicht öffentlich angezeigt. Sie erhalten ihn auf Anfrage per E-Mail an " + MAIL + ".</p></div>"
+            "<div class='card'><p class='k'>Push</p><h2>Push in der iOS-App</h2>"
+            "<p>Das Tagesbriefing um 06:00 und Breaking News kommen als Push über die eigene "
+            "iPhone-App <b>Finanzplanung</b>. Sie ist in Vorbereitung und wird gratis sein.</p></div>"
             "<div class='card'><p class='k'>Podcast</p><h2>Podcast abonnieren</h2><ul>"
             "<li><b>iPhone:</b> Apple Podcasts › Mediathek › «…» › «Sendung per URL folgen»</li>"
             "<li><b>Android:</b> z.B. Pocket Casts oder AntennaPod › Podcast per Adresse hinzufügen</li></ul>"
@@ -269,11 +267,12 @@ HILFE = f"""<p class='eyebrow'>Finanzplanungsbriefing</p><h1>Hilfe</h1>
 <p>Finden Sie hier keine Antwort, schreiben Sie an {MAIL}.</p>
 <div class='card'><h2>Wann erscheint das Briefing?</h2><p>Jeden Morgen ab etwa 06:00. Manchmal startet die
 Erstellung verspätet, dann folgt das Briefing im Lauf des Morgens. Gibt es keine neuen Meldungen zu den Themen, entfällt es.</p></div>
-<div class='card'><h2>Wie erhalte ich die Pushnachricht?</h2><p>Installieren Sie die Gratis-App ntfy aus dem App Store
-oder von Google Play, tippen Sie auf «+» und geben Sie den Themennamen ein. Den Themennamen erhalten Sie auf Anfrage per E-Mail.</p></div>
-<div class='card'><h2>Es kommt keine Pushnachricht an.</h2><p>Prüfen Sie, ob Mitteilungen für ntfy in den Einstellungen
-Ihres Geräts erlaubt sind und ob der Themenname genau stimmt. Das Briefing finden Sie in jedem Fall auf der
-<a href='index.html'>Startseite</a>.</p></div>
+<div class='card'><h2>Wie erhalte ich die Pushnachricht?</h2><p>Über die iPhone-App Finanzplanung. Sie ist in
+Vorbereitung und wird gratis sein. Beim ersten Start tippen Sie auf «Push einschalten».</p></div>
+<div class='card'><h2>Wann kommen Breaking News?</h2><p>Um 11:00 und 15:00 wird geprüft, ob etwas Dringendes passiert ist.
+Nur dann erhalten Sie eine zusätzliche Pushnachricht.</p></div>
+<div class='card'><h2>Es kommt keine Pushnachricht an.</h2><p>Prüfen Sie in der App unter Einstellungen, ob Push
+eingeschaltet ist. Das Briefing finden Sie in jedem Fall auf der <a href='index.html'>Startseite</a>.</p></div>
 <div class='card'><h2>Wie abonniere ich den Podcast?</h2><p>Kopieren Sie die Adresse unter
 <a href='index.html#abonnieren'>Abonnieren</a>. In Apple Podcasts wählen Sie Mediathek › «…» › «Sendung per URL folgen».
 Auf Android geht es zum Beispiel mit Pocket Casts oder AntennaPod.</p></div>
@@ -285,7 +284,7 @@ verlinkten Quelle, bevor Sie sie im Kundengespräch verwenden.</p></div>
 <div class='card'><h2>Sie haben einen Fehler gefunden?</h2><p>Schreiben Sie an {MAIL} und nennen Sie Datum und Titel der Meldung.</p></div>"""
 
 DATENSCHUTZ = f"""<p class='eyebrow'>Finanzplanungsbriefing</p><h1>Datenschutz</h1>
-<p class='meta'>Stand: 2. Januar 2027. Gilt für finanzplanung.outoftheboxlab.ch, den Podcast und die Pushnachricht.</p>
+<p class='meta'>Stand: 2. Januar 2027. Gilt für finanzplanung.outoftheboxlab.ch, den Podcast und die iPhone-App.</p>
 <div class='card'><h2>Kurz gesagt</h2><p>Sie lesen und hören das Briefing ohne Konto. Die Website setzt keine Cookies
 und verwendet keine Analyse- oder Werbedienste.</p></div>
 <h2 class='sec'>Wer verantwortlich ist</h2><p>outoftheboxlab<br>{MAIL}</p>
@@ -294,10 +293,11 @@ GitHub, Inc. in den USA. Beim Aufruf einer Seite oder einer Podcast-Folge verarb
 Ihre IP-Adresse, um den Dienst sicher zu betreiben. Dabei können Daten in die USA gelangen. Es gilt die
 <a href='https://docs.github.com/site-policy/privacy-policies/github-privacy-statement'>Datenschutzerklärung von GitHub</a>.
 Nutzen Sie eine Podcast-App, gelten zusätzlich deren Bestimmungen.</p>
-<h2 class='sec'>Pushnachricht</h2><p>Die Pushnachricht ist freiwillig und läuft über die App ntfy der ntfy LLC. Abonnieren
-Sie das Briefing dort, verarbeitet ntfy unter anderem Ihre IP-Adresse, eine Kennung Ihres Geräts und das abonnierte Thema.
-Für die Zustellung nutzt ntfy Dienste von Google und Apple. Wir sehen nicht, wer das Thema abonniert hat. Es gilt die
-<a href='https://docs.ntfy.sh/privacy/'>Datenschutzerklärung von ntfy</a>.</p>
+<h2 class='sec'>iPhone-App und Pushnachricht</h2><p>Die App lädt Briefings und Podcast von dieser Website, ein Konto
+braucht es nicht. Die Pushnachricht ist freiwillig und läuft über Firebase Cloud Messaging von Google und den
+Mitteilungsdienst von Apple. Dafür verarbeitet Google eine Kennung der App-Installation und die abonnierten Themen
+(Tagesbriefing, Breaking News). Wir sehen nicht, wer ein Thema abonniert hat. Es gelten die
+<a href='https://firebase.google.com/support/privacy'>Datenschutzhinweise von Firebase</a>.</p>
 <h2 class='sec'>Wenn Sie uns schreiben</h2><p>Schreiben Sie uns eine E-Mail, verwenden wir Ihre Angaben nur, um Ihnen zu antworten.</p>
 <h2 class='sec'>Einsatz von KI</h2><p>Die KI verarbeitet für das Briefing nur öffentlich zugängliche Meldungen, keine
 Angaben über Leserinnen und Leser.</p>
