@@ -80,7 +80,11 @@ def check(site: Path, cfg: dict, now: datetime, base_url: str, force: bool = Fal
         log.info("Breaking-Prüfung %s ist schon erledigt.", key)
         return 0
 
-    articles = collect.collect(cfg, set(), cfg["breaking"]["max_age_hours"])
+    try:
+        articles = collect.collect(cfg, set(), cfg["breaking"]["max_age_hours"])
+    except collect.FeedsAusgefallen as e:
+        log.warning("Breaking-Prüfung %s bleibt offen, ein späterer Lauf holt sie nach: %s", key, e)
+        return 0
     log.info("Breaking-Prüfung %s: %d Artikel.", key, len(articles))
     if dry_run:
         for a in articles:

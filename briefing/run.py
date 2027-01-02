@@ -87,7 +87,11 @@ def main() -> int:
         return 0
 
     seen = load_seen(site)
-    articles = collect.collect(cfg, set(seen))
+    try:
+        articles = collect.collect(cfg, set(seen))
+    except collect.FeedsAusgefallen as e:  # als Fehler beenden, damit es auffällt; spätere Läufe versuchen es erneut
+        log.error("Kein Briefing: %s", e)
+        return 1
     log.info("%d neue, relevante Artikel gefunden.", len(articles))
     if args.dry_run:
         for a in articles:
