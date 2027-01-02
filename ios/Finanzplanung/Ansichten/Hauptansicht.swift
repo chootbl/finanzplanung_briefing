@@ -2,6 +2,7 @@ import SwiftUI
 
 struct Hauptansicht: View {
     @Environment(Navigation.self) private var navigation
+    @Environment(PushDienst.self) private var push
     @AppStorage("willkommenGesehen") private var willkommenGesehen = false
 
     var body: some View {
@@ -17,7 +18,8 @@ struct Hauptansicht: View {
                 .tabItem { Label("Einstellungen", systemImage: "gearshape") }.tag(Bereich.einstellungen)
         }
         .sheet(isPresented: Binding(get: { !willkommenGesehen }, set: { willkommenGesehen = !$0 })) {
-            WillkommenAnsicht { willkommenGesehen = true }
+            // Auf dem Mac erbt ein Sheet die Umgebung nicht, ohne diese Zeile stürzt die App dort ab.
+            WillkommenAnsicht { willkommenGesehen = true }.environment(push)
         }
     }
 }
