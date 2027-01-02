@@ -81,11 +81,19 @@ final class AblaufTests: XCTestCase {
 
         XCUIDevice.shared.press(.home)
         let nachricht = system.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Testmeldung'")).firstMatch
-        let da = nachricht.waitForExistence(timeout: 60)
+        XCTAssertTrue(nachricht.waitForExistence(timeout: 60), system.debugDescription)
         bild("7-push")
-        XCTAssertTrue(da, system.debugDescription)
-        nachricht.tap()
-        XCTAssertTrue(app.navigationBars["Breaking News"].waitForExistence(timeout: 20))
+        // Die Mitteilung verschwindet nach wenigen Sekunden von selbst. Darum tippt der Test auf ihre
+        // Position und wartet auf die nächste, falls sie gerade weg war.
+        let offen = app.navigationBars["Breaking News"]
+        for _ in 1...6 where !offen.exists {
+            guard nachricht.waitForExistence(timeout: 15) else { continue }
+            let rahmen = nachricht.frame
+            system.coordinate(withNormalizedOffset: .zero)
+                .withOffset(CGVector(dx: rahmen.midX, dy: rahmen.midY)).tap()
+            _ = offen.waitForExistence(timeout: 10)
+        }
+        XCTAssertTrue(offen.exists)
         XCTAssertTrue(app.buttons["Zum Artikel"].waitForExistence(timeout: 10))
     }
 }
