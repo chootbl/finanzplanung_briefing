@@ -14,6 +14,11 @@ import feedparser
 
 log = logging.getLogger(__name__)
 USER_AGENT = "Mozilla/5.0 (compatible; finanz-briefing/1.0)"
+PAUSE = 60  # Sekunden bis zum zweiten Versuch für ausgefallene Feeds
+
+
+class FeedsAusgefallen(RuntimeError):
+    """Die meisten Feeds fielen aus und der Rest hatte nichts: «keine Meldungen» wäre dann falsch."""
 
 
 @dataclass
@@ -85,16 +90,31 @@ def fetch_feed(feed: dict):
     return parsed
 
 
+def fetch_all(feeds: list[dict]) -> tuple[list[tuple[dict, object]], int]:
+    """Holt alle Feeds, ausgefallene ein zweites Mal. Gibt die Ergebnisse und die Zahl der Ausfälle zurück."""
+    geholt, offen = [], feeds
+    for versuch in (1, 2):
+        ausfall = []
+        for feed in offen:
+            try:
+                geholt.append((feed, fetch_feed(feed)))
+            except Exception as e:  # ein kaputter Feed soll den Lauf nicht stoppen
+                log.warning("Feed %s fehlgeschlagen (Versuch %d): %s", feed["name"], versuch, e)
+                ausfall.append(feed)
+        offen = ausfall
+        if not offen or versuch == 2:
+            break
+        time.sleep(PAUSE)
+    return geholt, len(offen)
+
+
 def collect(cfg: dict, seen: set[str], max_age_hours: float | None = None) -> list[Article]:
     topics = cfg["topics"]
     cutoff = datetime.now(timezone.utc) - timedelta(hours=max_age_hours or cfg["collect"]["max_age_hours"])
     found: dict[str, Article] = {}
-    for feed in feed_list(cfg):
-        try:
-            parsed = fetch_feed(feed)
-        except Exception as e:  # ein kaputter Feed soll den Lauf nicht stoppen
-            log.warning("Feed %s fehlgeschlagen: %s", feed["name"], e)
-            continue
+    feeds = feed_list(cfg)
+    geholt, ausfaelle = fetch_all(feeds)
+    for feed, parsed in geholt:
         n = 0
         for e in parsed.entries:
             title = clean(e.get("title", ""), 300)
@@ -124,6 +144,8 @@ def collect(cfg: dict, seen: set[str], max_age_hours: float | None = None) -> li
             found[k] = art
             n += 1
         log.info("%-45s %3d neue Treffer", feed["name"][:45], n)
+    if not found and ausfaelle > len(feeds) / 2:
+        raise FeedsAusgefallen(f"{ausfaelle} von {len(feeds)} Feeds ausgefallen, keine Meldungen gefunden.")
     arts = sorted(found.values(), key=lambda a: a.published, reverse=True)
     return arts[: cfg["collect"]["max_items_for_llm"]]
 

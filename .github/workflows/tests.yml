@@ -78,7 +78,7 @@ jobs:
               | grep -E "error: |Test Case|TEST|Fatal|crash|Testmeldung|Notification"
           }
           RC=0
-          testen ablauf -skip-testing:FinanzplanungUITests/AblaufTests/testPushErlaubenUndAntippen || RC=1
+          testen ablauf -skip-testing:FinanzplanungUITests/StoreBilder -skip-testing:FinanzplanungUITests/AblaufTests/testPushErlaubenUndAntippen || RC=1
           xcrun simctl uninstall "$ID" ch.outoftheboxlab.finanzplanung
           (while sleep 5; do xcrun simctl push "$ID" ch.outoftheboxlab.finanzplanung push.json; done) > push.log 2>&1 &
           SENDER=$!

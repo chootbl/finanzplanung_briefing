@@ -7,6 +7,8 @@ import yaml
 
 from briefing import breaking, collect, notify, outbox, publish, push, summarize
 
+ECHTES_COLLECT = collect.collect
+
 CFG = yaml.safe_load(open("config.yaml", encoding="utf-8"))
 BASE = "https://example.test"
 NOW = datetime(2027, 1, 4, 11, 2, tzinfo=ZoneInfo("Europe/Zurich"))
@@ -99,3 +101,20 @@ def test_push_pruefung_meldet_fehlendes_secret(monkeypatch):
     monkeypatch.delenv("FCM_SERVICE_ACCOUNT", raising=False)
     with pytest.raises(RuntimeError):
         notify.app(push.TEST, nur_pruefen=True)
+
+
+def test_ausgefallene_feeds_gelten_nicht_als_keine_meldungen(site, monkeypatch):
+    cfg = yaml.safe_load(open("config.yaml", encoding="utf-8"))
+    versuche = []
+    def kaputt(feed):
+        versuche.append(feed["name"])
+        raise RuntimeError("HTTP 503")
+    monkeypatch.setattr(collect, "fetch_feed", kaputt)
+    monkeypatch.setattr(collect, "PAUSE", 0)
+    monkeypatch.setattr(collect, "collect", ECHTES_COLLECT)
+    with pytest.raises(collect.FeedsAusgefallen):
+        collect.collect(cfg, set())
+    assert len(versuche) == 2 * len(collect.feed_list(cfg))
+    now = datetime(2027, 1, 4, 15, 1, tzinfo=ZoneInfo("Europe/Zurich"))
+    assert breaking.check(site, cfg, now, BASE) == 0
+    assert not (site / "state" / "breaking.json").exists()
