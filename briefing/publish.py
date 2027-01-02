@@ -57,12 +57,16 @@ b{color:var(--head);font-weight:600}
 .top{display:flex;flex-wrap:wrap;gap:.2rem 1.5rem;align-items:center;justify-content:space-between;padding:1rem 0;margin:0 0 2rem;border-bottom:1px solid var(--line)}
 .top nav,footer nav{display:flex;flex-wrap:wrap;gap:0 1.3rem}.top nav a,footer nav a{padding:.6rem 0;color:var(--head)}
 .top nav a:hover,footer nav a:hover,.top nav [aria-current]{color:var(--accent)}
+.top nav{margin-left:auto}.otbl{display:inline-flex;align-items:center;min-height:44px}
+.zurueck{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0 1rem;border:1px solid var(--accent);border-radius:6.5px;color:var(--head)}
+.zurueck:hover{background:var(--accent);color:var(--on-accent)}
+@media(max-width:640px){.top nav{order:3;width:100%;margin:0}}
 .start{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.5rem 0 2.2rem}
 .btn,.store{display:inline-flex;align-items:center;min-height:48px;padding:0 1.25rem;border:1px solid var(--accent);border-radius:6.5px;font-weight:600}
 .btn,a.store{background:var(--accent);color:var(--on-accent)}.btn:hover,a.store:hover{background:var(--head);color:var(--on-accent)}
 span.store{border-style:dashed;color:var(--head)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
-.otbl{display:inline-block;line-height:0}.otbl img{height:auto}.flogo{margin-top:1.2rem}
+.otbl{line-height:0}.otbl img{height:auto}.flogo{margin-top:1.2rem}
 .shots{display:flex;gap:1.1rem;overflow-x:auto;scroll-snap-type:x proximity;margin:1rem 0 0;padding-bottom:.6rem}
 .shots figure{margin:0;flex:1 0 200px;scroll-snap-align:start}
 .shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:22px}
@@ -137,7 +141,8 @@ def _page(title: str, body: str, root: str = "", current: str = "") -> str:
             f'<link rel="apple-touch-icon" href="{root}icon/apple-touch-icon.png">'
             f'<title>{html.escape(title)}</title><style>{CSS}</style></head>'
             f'<body>'
-            f'<header class="top">{_logo(root, 170)}<nav aria-label="Hauptnavigation">{nav}</nav></header>'
+            f'<header class="top">{_logo(root, 170)}<nav aria-label="Hauptnavigation">{nav}</nav>'
+            f'<a class="zurueck" href="https://outoftheboxlab.ch"><span aria-hidden="true">←</span>Zurück</a></header>'
             f'<main>{body}</main>{FOOTER.replace("{LOGO}", _logo(root, 150)).replace("{ROOT}", root)}</body></html>')
 
 
