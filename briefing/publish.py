@@ -67,7 +67,7 @@ footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);color
 font:.8rem/1.5 var(--sans);clear:both}footer nav{margin-top:.6rem}
 @media(max-width:560px){h1{font-size:1.7rem}h1.brand{flex-wrap:wrap;gap:.6rem;font-size:1.6rem;overflow-wrap:anywhere}.grid{grid-template-columns:1fr}}"""
 
-FOOTER = ("<footer>Das Finanzplanungsbriefing ist eine Lösung von outoftheboxlab. Die Inhalte werden mit "
+FOOTER = ("<footer>Finanzminze ist eine Lösung von outoftheboxlab. Die Inhalte werden mit "
           "KI-Unterstützung aus öffentlichen Quellen zusammengefasst. Es wird keine Garantie für Richtigkeit und "
           "Vollständigkeit übernommen. Das Briefing ist keine Anlage-, Steuer- oder Rechtsberatung und ersetzt "
           "keine fachliche Prüfung.<nav aria-label='Rechtliches'><a href='{ROOT}hilfe.html'>Hilfe</a>"
@@ -82,7 +82,7 @@ MAIL = "<a href='mailto:chris@outoftheboxlab.ch'>chris@outoftheboxlab.ch</a>"
 STORE = "<span class='store'>Bald im App Store</span>"
 
 ZWECK = """<div class='card'><p class='k'>Zweck</p><h2>Worum es geht</h2>
-<p>Das Finanzplanungsbriefing fasst jeden Morgen Nachrichten zusammen,
+<p>Finanzminze fasst jeden Morgen Nachrichten zusammen,
 die für eine holistische und kundenzentrierte Finanzplanung relevant sein können. Dazu gehören die klassischen
 Finanzplanungsthemen, aber bewusst auch <b>indirekte Themen</b>: Ereignisse aus Familie, Gesundheit, Wohnen,
 Arbeit, Wirtschaft und Politik, die sich auf Vorsorge, Steuern oder Vermögen der Kunden auswirken.</p>
@@ -102,7 +102,7 @@ def _abo(feed: str) -> str:
     return ("<h2 class='sec' id='abonnieren'>Abonnieren</h2><div class='grid'>"
             "<div class='card'><p class='k'>Push</p><h2>Push in der iOS-App</h2>"
             "<p>Das Tagesbriefing um 06:00 und Breaking News kommen als Push über die eigene "
-            "iPhone-App <b>Finanzplanung</b>. Sie ist in Vorbereitung und wird gratis sein.</p></div>"
+            "iPhone-App <b>Finanzminze</b>. Sie ist in Vorbereitung und wird gratis sein.</p></div>"
             "<div class='card'><p class='k'>Podcast</p><h2>Podcast abonnieren</h2><ul>"
             "<li><b>iPhone:</b> Apple Podcasts › Mediathek › «…» › «Sendung per URL folgen»</li>"
             "<li><b>Android:</b> z.B. Pocket Casts oder AntennaPod › Podcast per Adresse hinzufügen</li></ul>"
@@ -248,7 +248,7 @@ def write_feed(site: Path, base_url: str, pc: dict) -> None:
         f"<channel><title>{escape(pc['title'])}</title><link>{base_url}/</link>"
         f"<description>{escape(pc['description'])}</description><language>{pc['language']}</language>"
         f"<itunes:author>{escape(pc['author'])}</itunes:author><itunes:explicit>false</itunes:explicit>"
-        f"<itunes:image href='{base_url}/cover.png?v=4'/><image><url>{base_url}/cover.png?v=4</url><title>{escape(pc['title'])}</title><link>{base_url}/</link></image>"
+        f"<itunes:image href='{base_url}/cover.png?v=5'/><image><url>{base_url}/cover.png?v=5</url><title>{escape(pc['title'])}</title><link>{base_url}/</link></image>"
         "<itunes:category text='Business'/><itunes:block>Yes</itunes:block>"
         + "".join(items) + "</channel></rss>")
     (site / "feed.xml").write_text(feed, encoding="utf-8")
@@ -263,11 +263,11 @@ def _row(js: Path) -> str:
             f"{html.escape(data['headline'])}</a></li>")
 
 
-HILFE = f"""<p class='eyebrow'>Finanzplanungsbriefing</p><h1>Hilfe</h1>
+HILFE = f"""<p class='eyebrow'>Finanzminze</p><h1>Hilfe</h1>
 <p>Finden Sie hier keine Antwort, schreiben Sie an {MAIL}.</p>
 <div class='card'><h2>Wann erscheint das Briefing?</h2><p>Jeden Morgen ab etwa 06:00. Manchmal startet die
 Erstellung verspätet, dann folgt das Briefing im Lauf des Morgens. Gibt es keine neuen Meldungen zu den Themen, entfällt es.</p></div>
-<div class='card'><h2>Wie erhalte ich die Pushnachricht?</h2><p>Über die iPhone-App Finanzplanung. Sie ist in
+<div class='card'><h2>Wie erhalte ich die Pushnachricht?</h2><p>Über die iPhone-App Finanzminze. Sie ist in
 Vorbereitung und wird gratis sein. Beim ersten Start tippen Sie auf «Push einschalten».</p></div>
 <div class='card'><h2>Wann kommen Breaking News?</h2><p>Um 11:00 und 15:00 wird geprüft, ob etwas Dringendes passiert ist.
 Nur dann erhalten Sie eine zusätzliche Pushnachricht.</p></div>
@@ -283,7 +283,7 @@ wählt die Meldungen aus und fasst sie zusammen. Dabei sind Fehler möglich. Pr�
 verlinkten Quelle, bevor Sie sie im Kundengespräch verwenden.</p></div>
 <div class='card'><h2>Sie haben einen Fehler gefunden?</h2><p>Schreiben Sie an {MAIL} und nennen Sie Datum und Titel der Meldung.</p></div>"""
 
-DATENSCHUTZ = f"""<p class='eyebrow'>Finanzplanungsbriefing</p><h1>Datenschutz</h1>
+DATENSCHUTZ = f"""<p class='eyebrow'>Finanzminze</p><h1>Datenschutz</h1>
 <p class='meta'>Stand: 2. Januar 2027. Gilt für finanzplanung.outoftheboxlab.ch, den Podcast und die iPhone-App.</p>
 <div class='card'><h2>Kurz gesagt</h2><p>Sie lesen und hören das Briefing ohne Konto. Die Website setzt keine Cookies
 und verwendet keine Analyse- oder Werbedienste.</p></div>
@@ -309,7 +309,7 @@ Eine formlose E-Mail an {MAIL} genügt.</p>"""
 def write_info(site: Path) -> None:
     """Hilfe und Datenschutz. Ändert sich der Umgang mit Daten, muss DATENSCHUTZ mit."""
     for name, titel, text in (("hilfe.html", "Hilfe", HILFE), ("datenschutz.html", "Datenschutz", DATENSCHUTZ)):
-        (site / name).write_text(_page(f"{titel} – Finanzplanungsbriefing", text, current=name), encoding="utf-8")
+        (site / name).write_text(_page(f"{titel} – Finanzminze", text, current=name), encoding="utf-8")
 
 
 def write_index(site: Path, pc: dict, base_url: str) -> None:
@@ -320,7 +320,7 @@ def write_index(site: Path, pc: dict, base_url: str) -> None:
     archiv_link = ("<p class='more'><a href='archiv.html'>Archiv: ältere Briefings ✦</a></p>" if alt else "")
     lesen = f"<a class='btn' href='briefings/{neu[0].stem}.html'>Neuestes Briefing lesen</a>" if neu else ""
     body = ("<p class='eyebrow'>Vorsorge · Steuern · Nachfolge · Vermögen</p>"
-            "<h1 class='brand'><img src='icon/icon.svg' alt=''>Finanzplanungsbriefing</h1>"
+            "<h1 class='brand'><img src='icon/icon.svg' alt=''>Finanzminze</h1>"
             "<p class='lead'>In fünf Minuten wissen, was Ihre Kundschaft heute beschäftigt.</p>"
             "<p>Jeden Morgen die wichtigsten Meldungen für eine ganzheitliche Finanzplanung in der Schweiz, kurz "
             "eingeordnet und mit Quelle. Für Beraterinnen und Berater von Privatkunden und KMU.</p>"
@@ -329,10 +329,10 @@ def write_index(site: Path, pc: dict, base_url: str) -> None:
             + "<h2 class='sec'>Aktuelle Briefings</h2>"
             + f"<ul class='list'>{''.join(_row(js) for js in neu)}</ul>" + archiv_link
             + THEMEN + _abo(f"{base_url}/feed.xml"))
-    (site / "index.html").write_text(_page("Finanzplanungsbriefing – outoftheboxlab", body, current="index.html"), encoding="utf-8")
+    (site / "index.html").write_text(_page("Finanzminze – outoftheboxlab", body, current="index.html"), encoding="utf-8")
 
     archiv = ("<p class='back'><a href='index.html'>← Zur Startseite</a></p>"
-              "<p class='eyebrow'>Finanzplanungsbriefing</p><h1>Archiv</h1>"
+              "<p class='eyebrow'>Finanzminze</p><h1>Archiv</h1>"
               + (f"<ul class='list'>{''.join(_row(js) for js in alt)}</ul>" if alt
                  else "<p>Noch keine älteren Briefings.</p>"))
     (site / "archiv.html").write_text(_page("Archiv – " + pc["title"], archiv), encoding="utf-8")

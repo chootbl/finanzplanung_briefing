@@ -84,3 +84,18 @@ def test_mp3_laenge(tmp_path):
     f = tmp_path / "a.mp3"
     f.write_bytes(b"ID3\x00" + b"\xff\xf3\x64\xc4" + b"\x00" * (48000 // 8 * 60))  # 48 kbit/s, 60 s
     assert publish.mp3_seconds(f) == 60
+
+
+def test_push_pruefung_verschickt_nichts(monkeypatch):
+    calls = []
+    monkeypatch.setattr(notify, "app", lambda msg, nur_pruefen: calls.append(nur_pruefen))
+    for art in ("--check", "--test"):
+        monkeypatch.setattr(push.sys, "argv", ["push", art])
+        assert push.main() == 0
+    assert calls == [True, False]
+
+
+def test_push_pruefung_meldet_fehlendes_secret(monkeypatch):
+    monkeypatch.delenv("FCM_SERVICE_ACCOUNT", raising=False)
+    with pytest.raises(RuntimeError):
+        notify.app(push.TEST, nur_pruefen=True)

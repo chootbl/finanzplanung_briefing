@@ -25,9 +25,12 @@ def fcm_message(msg: dict) -> dict:
     }}
 
 
-def app(msg: dict) -> None:
+def app(msg: dict, nur_pruefen: bool = False) -> None:
+    """Mit nur_pruefen kontrolliert Firebase Zugang und Nachricht, verschickt aber nichts."""
     raw = os.environ.get("FCM_SERVICE_ACCOUNT")
     if not raw:
+        if nur_pruefen:
+            raise RuntimeError("FCM_SERVICE_ACCOUNT fehlt.")
         log.warning("FCM_SERVICE_ACCOUNT fehlt, kein Push an die iOS-App.")
         return
     from google.auth.transport.requests import Request
@@ -37,7 +40,10 @@ def app(msg: dict) -> None:
     cred = service_account.Credentials.from_service_account_info(info, scopes=[FCM_SCOPE])
     cred.refresh(Request())
     r = requests.post(f"https://fcm.googleapis.com/v1/projects/{info['project_id']}/messages:send",
-                      json=fcm_message(msg), headers={"Authorization": f"Bearer {cred.token}"}, timeout=30)
+                      json={**fcm_message(msg), "validate_only": nur_pruefen}, headers={"Authorization": f"Bearer {cred.token}"}, timeout=30)
     if not r.ok:
         raise RuntimeError(f"HTTP {r.status_code}: {r.text[:300]}")
-    log.info("Push an die App gesendet (Thema %s).", msg["type"])
+    if nur_pruefen:
+        log.info("Push-Zugang in Ordnung, nichts verschickt.")
+    else:
+        log.info("Push an die App gesendet (Thema %s).", msg["type"])

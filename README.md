@@ -1,4 +1,4 @@
-# Finanzplanung Schweiz – tägliches Briefing
+# Finanzminze – tägliches Briefing zur Finanzplanung
 
 Jeden Morgen um 06:00 (Schweizer Zeit):
 

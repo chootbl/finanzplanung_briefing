@@ -21,7 +21,7 @@ MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August"
           "September", "Oktober", "November", "Dezember"]
 
 
-INTRO = ("Herzlich willkommen zum täglichen Briefing zur holistischen und kundenzentrierten "
+INTRO = ("Herzlich willkommen zur Finanzminze, dem täglichen Briefing zur holistischen und kundenzentrierten "
          "Finanzplanung für Privatkunden und KMU-Inhaber. "
          "Heute ist der {datum}. Dieser Podcast wurde von Chris mit KI-Unterstützung erstellt. "
          "Es wird keine Garantie zur Korrektheit des Inhaltes übernommen.")
