@@ -78,6 +78,9 @@ final class AblaufTests: XCTestCase {
         app.tabBars.buttons["Einstellungen"].tap()
         XCTAssertTrue(app.switches.firstMatch.waitForExistence(timeout: 10))
         bild("6-einstellungen")
+        app.swipeUp()
+        XCTAssertTrue(app.descendants(matching: .any)["Datenschutz"].firstMatch.waitForExistence(timeout: 5))
+        bild("6b-ueber")
 
         XCUIDevice.shared.press(.home)
         let nachricht = system.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Testmeldung'")).firstMatch

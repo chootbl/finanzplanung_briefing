@@ -31,3 +31,8 @@ Push läuft über Firebase Cloud Messaging (gratis). Die App abonniert die Theme
 
 `.github/workflows/tests.yml` baut die App und steuert sie im Simulator: lesen, Archiv, Podcast, Push
 erlauben und antippen. Die Bilder davon liegen beim Lauf als Artefakt «bilder».
+
+## App Store
+
+`ios/store/bilder.sh <Zielordner>` nimmt die Bilder für den App Store im Simulator auf (6,9 und 6,3 Zoll)
+und setzt sie auf Mint mit Titel. Vor jedem Upload `CURRENT_PROJECT_VERSION` erhöhen.

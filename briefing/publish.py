@@ -318,7 +318,10 @@ Nutzen Sie eine Podcast-App, gelten zusätzlich deren Bestimmungen.</p>
 <h2 class='sec'>iPhone-App und Pushnachricht</h2><p>Die App lädt Briefings und Podcast von dieser Website, ein Konto
 braucht es nicht. Die Pushnachricht ist freiwillig und läuft über Firebase Cloud Messaging von Google und den
 Mitteilungsdienst von Apple. Dafür verarbeitet Google eine Kennung der App-Installation und die abonnierten Themen
-(Tagesbriefing, Breaking News). Wir sehen nicht, wer ein Thema abonniert hat. Es gelten die
+(Tagesbriefing, Breaking News), dazu technische Angaben wie Gerätemodell, Sprache, Zeitzone und App-Version. Wir sehen
+nicht, wer ein Thema abonniert hat. Beide Themen können Sie jederzeit in der App unter Einstellungen ausschalten, dann
+erhalten Sie keine Pushnachrichten mehr. Google bewahrt die Kennung auf, bis ihre Löschung ausgelöst wird, und entfernt
+sie danach innert 180 Tagen aus seinen Systemen. Es gelten die
 <a href='https://firebase.google.com/support/privacy'>Datenschutzhinweise von Firebase</a>.</p>
 <h2 class='sec'>Wenn Sie uns schreiben</h2><p>Schreiben Sie uns eine E-Mail, verwenden wir Ihre Angaben nur, um Ihnen zu antworten.</p>
 <h2 class='sec'>Einsatz von KI</h2><p>Die KI verarbeitet für das Briefing nur öffentlich zugängliche Meldungen, keine

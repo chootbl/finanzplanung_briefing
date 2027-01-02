@@ -32,8 +32,13 @@ struct EinstellungenAnsicht: View {
                 .pickerStyle(.segmented)
             }
             abschnitt("Über") {
-                Text("Finanzminze ist ein privates Projekt im Prototyp-Stadium. Die Inhalte werden mit KI-Unterstützung aus öffentlichen Quellen zusammengefasst. Es wird keine Garantie für Richtigkeit und Vollständigkeit übernommen. Das Briefing ist keine Anlage-, Steuer- oder Rechtsberatung und ersetzt keine fachliche Prüfung.")
+                Text("Finanzminze ist ein kostenloses Angebot von outoftheboxlab. Die Inhalte werden mit KI-Unterstützung aus öffentlichen Quellen zusammengefasst. Es wird keine Garantie für Richtigkeit und Vollständigkeit übernommen. Das Briefing ist keine Anlage-, Steuer- oder Rechtsberatung und ersetzt keine fachliche Prüfung.")
                     .font(.callout).foregroundStyle(Color.schriftGedaempft)
+                VStack(alignment: .leading, spacing: 0) {
+                    verweis("Datenschutz", NewsSpeicher.website.appending(path: "datenschutz.html"))
+                    verweis("Hilfe und Kontakt", NewsSpeicher.website.appending(path: "hilfe.html"))
+                    verweis("Impressum", URL(string: "https://outoftheboxlab.ch/impressum.html")!)
+                }
                 Link(destination: URL(string: "https://outoftheboxlab.ch")!) {
                     Image("Logo").resizable().scaledToFit().frame(width: 171)
                 }
@@ -51,6 +56,19 @@ struct EinstellungenAnsicht: View {
             inhalt()
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func verweis(_ titel: String, _ url: URL) -> some View {
+        Link(destination: url) {
+            HStack {
+                Text(titel).font(.headline)
+                Spacer()
+                Image(systemName: "arrow.up.right").accessibilityHidden(true)
+            }
+            .frame(minHeight: 44).contentShape(.rect)
+        }
+        .foregroundStyle(Color.textAkzent)
+        .overlay(alignment: .bottom) { Color.linie.frame(height: 1) }
     }
 
     private func schalter(_ thema: PushDienst.Thema, _ titel: String, _ text: String) -> some View {
