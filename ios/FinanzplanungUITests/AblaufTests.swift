@@ -24,6 +24,7 @@ final class AblaufTests: XCTestCase {
     func testLesenUndArchiv() {
         starten()
         XCTAssertTrue(app.buttons["Zum Artikel"].firstMatch.waitForExistence(timeout: 20))
+        XCTAssertTrue(app.descendants(matching: .any)["marke"].firstMatch.exists)
         bild("1-heute")
         app.swipeUp()
         bild("2-meldungen")
@@ -80,6 +81,8 @@ final class AblaufTests: XCTestCase {
         bild("6-einstellungen")
         app.swipeUp()
         XCTAssertTrue(app.descendants(matching: .any)["Datenschutz"].firstMatch.waitForExistence(timeout: 5))
+        app.swipeUp()
+        XCTAssertTrue(app.descendants(matching: .any)["fusszeile"].firstMatch.isHittable)
         bild("6b-ueber")
 
         XCUIDevice.shared.press(.home)

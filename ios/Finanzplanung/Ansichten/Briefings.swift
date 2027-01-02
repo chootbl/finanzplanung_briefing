@@ -15,7 +15,7 @@ struct HeuteAnsicht: View {
         }
         .seite()
         .refreshable { await news.laden() }
-        .navigationTitle("Heute").navigationBarTitleDisplayMode(.inline)
+        .markenkopf("Heute")
     }
 }
 
@@ -168,7 +168,7 @@ struct ArchivAnsicht: View {
         }
         .seite()
         .refreshable { await news.laden() }
-        .navigationTitle("Archiv").navigationBarTitleDisplayMode(.inline)
+        .markenkopf("Archiv")
     }
 
     private func abschnitt(_ titel: String, @ViewBuilder inhalt: () -> some View) -> some View {

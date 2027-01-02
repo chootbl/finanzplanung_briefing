@@ -15,7 +15,7 @@ struct PodcastAnsicht: View {
         }
         .seite()
         .refreshable { await news.laden() }
-        .navigationTitle("Podcast").navigationBarTitleDisplayMode(.inline)
+        .markenkopf("Podcast")
     }
 
     private func zeile(_ folge: Kurzbriefing) -> some View {

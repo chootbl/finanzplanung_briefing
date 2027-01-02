@@ -39,14 +39,10 @@ struct EinstellungenAnsicht: View {
                     verweis("Hilfe und Kontakt", NewsSpeicher.website.appending(path: "hilfe.html"))
                     verweis("Impressum", URL(string: "https://outoftheboxlab.ch/impressum.html")!)
                 }
-                Link(destination: URL(string: "https://outoftheboxlab.ch")!) {
-                    Image("Logo").resizable().scaledToFit().frame(width: 171)
-                }
-                .accessibilityLabel("outoftheboxlab, Website öffnen")
             }
         }
         .seite()
-        .navigationTitle("Einstellungen").navigationBarTitleDisplayMode(.inline)
+        .markenkopf("Einstellungen")
     }
 
     private func abschnitt(_ titel: String, @ViewBuilder inhalt: () -> some View) -> some View {
