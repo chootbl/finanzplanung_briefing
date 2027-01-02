@@ -18,6 +18,7 @@ def datum(iso: str) -> str:
     return f"{d}. {MONATE[m - 1]} {y}"
 
 ICONS = Path(__file__).resolve().parent.parent / "assets" / "icon"
+SCHIRME = ICONS.parent / "app"  # Bilder der iPhone-App, aus dem UI-Test
 
 # Design: outoftheboxlab (dunkel, Mint, Systemschrift, ✦ als Funke)
 CSS = """:root{color-scheme:dark;--bg:#14171a;--surface:#1f2f2e;--line:#2b3134;--strong:#294342;
@@ -62,6 +63,10 @@ b{color:var(--head);font-weight:600}
 span.store{border-style:dashed;color:var(--head)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
 .otbl{display:inline-block;line-height:0}.otbl img{height:auto}.flogo{margin-top:1.2rem}
+.shots{display:flex;gap:1.1rem;overflow-x:auto;scroll-snap-type:x proximity;margin:1rem 0 0;padding-bottom:.6rem}
+.shots figure{margin:0;flex:1 0 200px;scroll-snap-align:start}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:22px}
+.shots figcaption{margin-top:.7rem;color:var(--head);font-size:.9rem;line-height:1.45}
 .brand{display:flex;align-items:center;gap:.9rem}.brand img{width:3.1rem;height:3.1rem;flex:none}h2.sec{margin:2.4rem 0 .2rem}
 footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--text);
 font:.8rem/1.5 var(--sans);clear:both}footer nav{margin-top:.6rem}
@@ -96,6 +101,18 @@ THEMEN = """<h2 class='sec'>Themen</h2><div class='grid'>
 <li>Vermögen &amp; Zinsen</li><li>Erb- &amp; Güterrecht</li><li>Nachfolge</li><li>KMU-Finanzen</li></ul></div>
 <div class='card'><p class='k'>Indirekte Themen</p><h2>Was darauf wirkt</h2><ul class='two'><li>Familie</li>
 <li>Gesundheit &amp; Pflege</li><li>Wohnen</li><li>Arbeit</li><li>Wirtschaft</li><li>Politik</li></ul></div></div>"""
+
+
+APP = ("<h2 class='sec' id='app'>Ein Blick in die App</h2>"
+       "<div class='shots' role='region' aria-labelledby='app' tabindex='0'>" + "".join(
+           f"<figure><img src='app/{datei}.webp' width='600' height='1304' loading='lazy' alt='{alt}'>"
+           f"<figcaption>{text}</figcaption></figure>" for datei, alt, text in (
+               ("start", "Startbildschirm der App: Tagesbriefing um 06:00, Breaking News und Podcast.",
+                "Push am Morgen und wenn etwas Dringendes passiert."),
+               ("meldungen", "Zwei Meldungen zur AHV, je mit Einordnung und Frage für das Kundengespräch.",
+                "Jede Meldung mit Einordnung, Frage fürs Gespräch und Quelle."),
+               ("podcast", "Liste der Podcast-Folgen, die Folge von heute läuft.",
+                "Das Briefing als Podcast, auch unterwegs."))) + "</div>")
 
 
 def _abo(feed: str) -> str:
@@ -314,6 +331,9 @@ def write_info(site: Path) -> None:
 
 def write_index(site: Path, pc: dict, base_url: str) -> None:
     copy_icons(site)
+    (site / "app").mkdir(exist_ok=True)
+    for f in SCHIRME.glob("*.webp"):
+        (site / "app" / f.name).write_bytes(f.read_bytes())
     write_info(site)
     alle = sorted((site / "briefings").glob("*.json"), reverse=True)
     neu, alt = alle[:NEUESTE], alle[NEUESTE:]
@@ -325,7 +345,7 @@ def write_index(site: Path, pc: dict, base_url: str) -> None:
             "<p>Jeden Morgen die wichtigsten Meldungen für eine ganzheitliche Finanzplanung in der Schweiz, kurz "
             "eingeordnet und mit Quelle. Für Beraterinnen und Berater von Privatkunden und KMU.</p>"
             f"<div class='start'>{lesen}{STORE}</div>"
-            + ZWECK
+            + APP + ZWECK
             + "<h2 class='sec'>Aktuelle Briefings</h2>"
             + f"<ul class='list'>{''.join(_row(js) for js in neu)}</ul>" + archiv_link
             + THEMEN + _abo(f"{base_url}/feed.xml"))
