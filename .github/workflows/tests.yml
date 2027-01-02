@@ -92,11 +92,6 @@ jobs:
         run: |
           for r in ablauf push; do [ -d $r.xcresult ] && xcrun xcresulttool export attachments --path $r.xcresult --output-path bilder/$r; done
           ls -R bilder
-      - name: TEMP
-        if: always()
-        run: |
-          for m in bilder/*/manifest.json; do jq -r '.[].attachments[] | "\(.exportedFileName) \(.suggestedHumanReadableName)"' $m | while read f n; do
-            sips -Z 1100 -s format jpeg -s formatOptions 45 $(dirname $m)/$f --out t.jpg > /dev/null 2>&1 || continue; echo "IMG $n $(base64 -i t.jpg | tr -d '\n')"; done; done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
