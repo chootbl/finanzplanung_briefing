@@ -67,10 +67,9 @@ enum Datum {
 
     static var heute: String { iso.string(from: .now) }
 
-    static func text(_ tag: String) -> String {
-        if tag == heute { return "Heute" }
-        return iso.date(from: tag).map(lang.string) ?? tag
-    }
+    static func text(_ tag: String) -> String { tag == heute ? "Heute" : ausgeschrieben(tag) }
+
+    static func ausgeschrieben(_ tag: String) -> String { iso.date(from: tag).map(lang.string) ?? tag }
 
     static func minuten(_ sekunden: Int?) -> String? {
         sekunden.map { "\(max(1, Int((Double($0) / 60).rounded()))) Min." }

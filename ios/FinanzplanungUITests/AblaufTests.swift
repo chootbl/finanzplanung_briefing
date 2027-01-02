@@ -37,6 +37,13 @@ final class AblaufTests: XCTestCase {
         bild("4-breaking")
     }
 
+    func testHelleDarstellung() {
+        app.launchArguments += ["-darstellung", "hell"]
+        starten()
+        XCTAssertTrue(app.buttons["Zum Artikel"].firstMatch.waitForExistence(timeout: 20))
+        bild("8-hell")
+    }
+
     func testPodcastSpielt() {
         starten()
         let knopf = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Podcast anhören'")).firstMatch
@@ -73,9 +80,10 @@ final class AblaufTests: XCTestCase {
         bild("6-einstellungen")
 
         XCUIDevice.shared.press(.home)
-        let nachricht = system.otherElements.matching(NSPredicate(format: "label CONTAINS 'Testmeldung'")).firstMatch
-        XCTAssertTrue(nachricht.waitForExistence(timeout: 60))
+        let nachricht = system.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Testmeldung'")).firstMatch
+        let da = nachricht.waitForExistence(timeout: 60)
         bild("7-push")
+        XCTAssertTrue(da, system.debugDescription)
         nachricht.tap()
         XCTAssertTrue(app.navigationBars["Breaking News"].waitForExistence(timeout: 20))
         XCTAssertTrue(app.buttons["Zum Artikel"].waitForExistence(timeout: 10))

@@ -42,7 +42,7 @@ private struct BriefingInhalt: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
-            Seitentitel(marke: Datum.text(kurz.date), titel: kurz.headline)
+            Seitentitel(marke: Datum.ausgeschrieben(kurz.date), titel: kurz.headline)
             Text(kurz.pushText).font(.callout).foregroundStyle(Color.schriftGedaempft)
             if kurz.audio != nil { AnhoerenKnopf(folge: kurz) }
             if let briefing = news.briefings[kurz.date] {
