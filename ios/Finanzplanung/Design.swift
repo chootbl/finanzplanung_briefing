@@ -91,7 +91,13 @@ extension View {
             .background(farbe, in: .rect(cornerRadius: Mass.radius))
     }
 
-    /// Scrollbare Seite auf dem Seitengrund, mit Platz für den Player.
+    /// Titel der vier Hauptseiten: statt des Textes steht oben das Logo von Finanzminze.
+    func markenkopf(_ titel: String) -> some View {
+        navigationTitle(titel).navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .principal) { Marke() } }
+    }
+
+    /// Scrollbare Seite auf dem Seitengrund, mit Fusszeile und Platz für den Player.
     func seite() -> some View {
         modifier(Seite())
     }
@@ -100,9 +106,43 @@ extension View {
 private struct Seite: ViewModifier {
     func body(content: Content) -> some View {
         ScrollView {
-            content.padding(.horizontal, Mass.seite).padding(.vertical, 16)
+            VStack(spacing: 40) {
+                content
+                Fusszeile()
+            }
+            .padding(.horizontal, Mass.seite).padding(.vertical, 16)
         }
         .background(Color.grund)
         .safeAreaInset(edge: .bottom, spacing: 0) { PlayerLeiste() }
+    }
+}
+
+/// Logo von Finanzminze: das Motiv des App-Symbols mit dem Namen.
+private struct Marke: View {
+    var body: some View {
+        HStack(spacing: 8) {
+            Image("Motiv").resizable().scaledToFit().frame(width: 28, height: 28)
+            Text("Finanzminze").font(.headline).foregroundStyle(Color.schrift)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Finanzminze")
+        .accessibilityIdentifier("marke")
+    }
+}
+
+private struct Fusszeile: View {
+    private let jahr = String(Calendar(identifier: .gregorian).component(.year, from: .now))
+
+    var body: some View {
+        Link(destination: URL(string: "https://www.outoftheboxlab.ch")!) {
+            VStack(spacing: 4) {
+                Image("Logo").resizable().scaledToFit().frame(width: 150)
+                Text("© \(jahr) outoftheboxlab").font(.footnote).foregroundStyle(Color.schriftGedaempft)
+            }
+            .frame(maxWidth: .infinity).padding(.top, 20).contentShape(.rect)
+        }
+        .overlay(alignment: .top) { Color.linie.frame(height: 1) }
+        .accessibilityLabel("Copyright \(jahr) outoftheboxlab, Website öffnen")
+        .accessibilityIdentifier("fusszeile")
     }
 }
